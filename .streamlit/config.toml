@@ -4,6 +4,8 @@
 maxUploadSize = 50
 enableXsrfProtection = true
 runOnSave = false
+# serves static/dronelog_id.txt, used by the launcher to recognise its own server
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

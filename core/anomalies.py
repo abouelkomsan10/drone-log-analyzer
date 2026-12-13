@@ -389,8 +389,10 @@ def isolation_forest(flight: FlightLog, cfg: DetectionConfig) -> tuple[list[Anom
             mid = 0.5 * (data["t_start"] + data["t_end"]).to_numpy()
             data = data[air.mask(mid)]
             info["scope"] = "airborne windows"
-        else:
+        elif air.method == "unavailable":
             info["scope"] = "all windows (airborne state unavailable)"
+        else:
+            info["scope"] = "all windows (no airborne period in this log)"
     else:
         info["scope"] = "all windows"
     n_all = len(data)

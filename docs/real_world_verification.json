@@ -1,0 +1,348 @@
+[
+ {
+  "log_id": "60f0a65f-fea3-46cc-b8db-23ac20adb24c",
+  "sha256": "91687f6888721f46a9507788a2d47f0ee8f2027c00e4556120003edece869f2b",
+  "size_bytes": 8219119,
+  "independent": {
+   "log_duration_s": 204.414087,
+   "airborne_s": 199.142967,
+   "commander_takeoff_to_landing_s": 199.14377,
+   "warnings_or_worse": 0,
+   "max_rel_alt_m": 6.204254150390625,
+   "max_speed_h_mps": 1.880575189070661,
+   "energy_wh": null,
+   "min_voltage_v": null,
+   "max_current_a": null,
+   "battery_consumed_pct": null,
+   "accel_rate_hz": 200.3606491685033,
+   "accel_std_whole_log": [
+    1.5194183889923063,
+    2.136481129878093,
+    0.9673454403943073
+   ],
+   "dropouts": 0,
+   "start_offset_s": 0.0
+  },
+  "app": {
+   "log_duration_s": 204.414087,
+   "airborne_s": 199.142967,
+   "max_rel_alt_m": 6.204254150390625,
+   "max_speed_h_mps": 1.880575189070661,
+   "energy_wh": null,
+   "min_voltage_v": null,
+   "max_current_a": null,
+   "battery_consumed_pct": null,
+   "warnings_or_worse": 0.0,
+   "accel_std_whole_log": [
+    1.5194183889923036,
+    2.1364811298780855,
+    0.9673454403943113
+   ],
+   "findings": {
+    "recorded": 0,
+    "data_quality": 0,
+    "statistical": 0,
+    "ml": 4
+   },
+   "finding_kinds": [
+    "isolation_forest"
+   ],
+   "available_signals": [
+    "alt_rel_m",
+    "speed_h_mps",
+    "speed_v_mps",
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z",
+    "gps_fix",
+    "gps_sats",
+    "gps_eph_m",
+    "temp_c",
+    "armed",
+    "landed"
+   ],
+   "quality": [
+    {
+     "stream": "position",
+     "samples": 2044,
+     "rate_hz": 10.02,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_accel",
+     "samples": 40899,
+     "rate_hz": 200.361,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_gyro",
+     "samples": 40899,
+     "rate_hz": 200.361,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "gps",
+     "samples": 1023,
+     "rate_hz": 5.0,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "environment",
+     "samples": 204,
+     "rate_hz": 0.997,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "state",
+     "samples": 615,
+     "rate_hz": 2.644,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    }
+   ],
+   "firmware": "v1.18.0 (type 64)",
+   "hardware": "AMOVLAB_FLYCORE",
+   "logger_dropouts": "0"
+  }
+ },
+ {
+  "log_id": "814f3d40-5915-4be4-9e42-78066cb9fb12",
+  "sha256": "5b296ff7974dada7aabf0579c78343b0ab0a60a2e83c39a12dfdab48a16f49f7",
+  "size_bytes": 9698038,
+  "independent": {
+   "log_duration_s": 216.24003,
+   "airborne_s": 0.0,
+   "commander_takeoff_to_landing_s": null,
+   "warnings_or_worse": 24,
+   "max_rel_alt_m": null,
+   "max_speed_h_mps": null,
+   "energy_wh": 0.000332724844068785,
+   "min_voltage_v": 23.472002029418945,
+   "max_current_a": 0.3400000035762787,
+   "battery_consumed_pct": 0.0,
+   "accel_rate_hz": 220.36139268400177,
+   "accel_std_whole_log": [
+    0.01757773878511655,
+    0.01923056607614247,
+    0.028963831418538942
+   ],
+   "dropouts": 5,
+   "start_offset_s": 0.0
+  },
+  "app": {
+   "log_duration_s": 216.239611,
+   "airborne_s": 0.0,
+   "max_rel_alt_m": null,
+   "max_speed_h_mps": null,
+   "energy_wh": 0.0003327248440687851,
+   "min_voltage_v": 23.472002029418945,
+   "max_current_a": 0.3400000035762787,
+   "battery_consumed_pct": 0.0,
+   "warnings_or_worse": 24.0,
+   "accel_std_whole_log": [
+    0.01757773878511658,
+    0.01923056607614244,
+    0.028963831418538956
+   ],
+   "findings": {
+    "recorded": 24,
+    "data_quality": 0,
+    "statistical": 0,
+    "ml": 2
+   },
+   "finding_kinds": [
+    "isolation_forest",
+    "recorded_message"
+   ],
+   "available_signals": [
+    "voltage_v",
+    "current_a",
+    "remaining_pct",
+    "battery_temp_c",
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z",
+    "temp_c",
+    "armed",
+    "landed"
+   ],
+   "quality": [
+    {
+     "stream": "battery",
+     "samples": 1079,
+     "rate_hz": 5.0,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_accel",
+     "samples": 47840,
+     "rate_hz": 220.361,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_gyro",
+     "samples": 47840,
+     "rate_hz": 220.361,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "environment",
+     "samples": 2492,
+     "rate_hz": 11.549,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "state",
+     "samples": 705,
+     "rate_hz": 2.631,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    }
+   ],
+   "firmware": "v1.15.0 (type 0)",
+   "hardware": "PX4_FMU_V5X",
+   "logger_dropouts": "5"
+  }
+ },
+ {
+  "log_id": "26f5070c-a5ec-44a5-8fce-1c30292b7062",
+  "sha256": "cca1ff86ecef38daa97c6cb1097d25d2351eb208a3cbb9fd39462a7336c54e27",
+  "size_bytes": 14749991,
+  "independent": {
+   "log_duration_s": 238.829292,
+   "airborne_s": 233.250042,
+   "commander_takeoff_to_landing_s": 233.25403,
+   "warnings_or_worse": 1,
+   "max_rel_alt_m": 29.979490220546722,
+   "max_speed_h_mps": 6.2500225752271,
+   "energy_wh": 41.591259871421016,
+   "min_voltage_v": 20.272199630737305,
+   "max_current_a": 56.91812515258789,
+   "battery_consumed_pct": 17.92583465576172,
+   "accel_rate_hz": 200.0,
+   "accel_std_whole_log": [
+    1.735164687011168,
+    2.05586101021002,
+    1.7066830074232082
+   ],
+   "dropouts": 0,
+   "start_offset_s": 0.0
+  },
+  "app": {
+   "log_duration_s": 238.829202,
+   "airborne_s": 233.250042,
+   "max_rel_alt_m": 29.979490220546722,
+   "max_speed_h_mps": 6.2500225752271,
+   "energy_wh": 41.59125987142102,
+   "min_voltage_v": 20.272199630737305,
+   "max_current_a": 56.91812515258789,
+   "battery_consumed_pct": 17.92583465576172,
+   "warnings_or_worse": 1.0,
+   "accel_std_whole_log": [
+    1.735164687011167,
+    2.0558610102100174,
+    1.7066830074232129
+   ],
+   "findings": {
+    "recorded": 1,
+    "data_quality": 0,
+    "statistical": 2,
+    "ml": 5
+   },
+   "finding_kinds": [
+    "isolation_forest",
+    "recorded_message",
+    "remaining_increase"
+   ],
+   "available_signals": [
+    "alt_rel_m",
+    "speed_h_mps",
+    "speed_v_mps",
+    "voltage_v",
+    "current_a",
+    "remaining_pct",
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z",
+    "gps_fix",
+    "gps_sats",
+    "gps_eph_m",
+    "temp_c",
+    "armed",
+    "landed"
+   ],
+   "quality": [
+    {
+     "stream": "position",
+     "samples": 2385,
+     "rate_hz": 10.0,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "battery",
+     "samples": 1193,
+     "rate_hz": 4.938,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_accel",
+     "samples": 47663,
+     "rate_hz": 200.0,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "imu_gyro",
+     "samples": 47663,
+     "rate_hz": 200.0,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "gps",
+     "samples": 1709,
+     "rate_hz": 7.89,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "environment",
+     "samples": 1193,
+     "rate_hz": 4.62,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    },
+    {
+     "stream": "state",
+     "samples": 720,
+     "rate_hz": 2.97,
+     "gaps": 0,
+     "coverage_pct": 100.0
+    }
+   ],
+   "firmware": "v1.15.4 (type 0)",
+   "hardware": "PX4_FMU_V6X",
+   "logger_dropouts": "0"
+  }
+ }
+]

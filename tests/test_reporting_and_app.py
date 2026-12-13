@@ -121,3 +121,14 @@ def test_page_renders_without_exception(page, lang):
     assert not at.exception, [e.message for e in at.exception]
     text = " ".join(m.value for m in at.markdown)
     assert "SYNTHETIC" in text or "СИНТЕТИЧ" in text or page.endswith(("upload.py", "comparison.py"))
+
+
+def test_widget_keys_do_not_collide_with_state_keys():
+    """Regression: st.form("det_cfg") clashed with st.session_state.det_cfg (AppTest bare mode misses it)."""
+    import re
+    state_keys = {"det_cfg", "flights", "active", "analyses", "lang", "csv_cache", "report_html", "flash"}
+    for f in (ROOT / "views").glob("*.py"):
+        src = f.read_text(encoding="utf-8")
+        form_keys = set(re.findall(r"st\.form\(\"([^\"]+)\"", src))
+        widget_keys = set(re.findall(r"key=\"([^\"]+)\"", src))
+        assert not (form_keys | widget_keys) & state_keys, f.name

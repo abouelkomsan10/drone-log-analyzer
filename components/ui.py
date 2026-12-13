@@ -9,7 +9,7 @@ import streamlit as st
 from core.i18n import Translator
 from core.telemetry import SIGNALS, FlightLog
 
-PLOTLY_CONFIG = {"displaylogo": False, "scrollZoom": True,
+PLOTLY_CONFIG = {"displaylogo": False, "scrollZoom": False,
                  "modeBarButtonsToRemove": ["lasso2d", "select2d"]}
 
 

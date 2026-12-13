@@ -19,7 +19,7 @@ flight_badges(flight, t)
 cfg: DetectionConfig = st.session_state.det_cfg
 
 with st.expander(t("anom.settings"), icon=":material/tune:"):
-    with st.form("det_cfg"):
+    with st.form("det_cfg_form"):  # must not reuse the session-state key "det_cfg"
         st.markdown(f"**{t('anom.rules')}**")
         r1, r2, r3, r4 = st.columns(4)
         v_step = r1.number_input(t("anom.cfg_vstep"), 0.05, 10.0, cfg.voltage_min_step_v, 0.05)

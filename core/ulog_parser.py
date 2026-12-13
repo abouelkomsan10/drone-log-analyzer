@@ -241,7 +241,7 @@ def parse_ulog(data: bytes, name: str) -> FlightLog:
     for k in SAFE_INFO_KEYS:
         if k in info:
             meta[k] = _version_string(info[k]) if k == "ver_sw_release" else str(info[k])
-    meta["ulog_file_version"] = str(getattr(ulog, "file_version", ""))
+    meta["ulog_file_version"] = str(getattr(ulog, "file_version", getattr(ulog, "_file_version", "")))
     drop = ulog.dropouts
     meta["logger_dropouts"] = str(len(drop))
     meta["logger_dropout_total_ms"] = str(int(sum(x.duration for x in drop)))

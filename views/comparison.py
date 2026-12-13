@@ -38,7 +38,7 @@ tab_disp = tab.copy()
 tab_disp["metric"] = tab_disp["metric"].map(lambda k: t(f"cmp.m_{k}"))
 tab_disp = tab_disp.rename(columns={"metric": t("cmp.metric"), "unit": t("col.unit"), "a": f"A: {na}",
                                     "b": f"B: {nb}", "diff_b_minus_a": t("cmp.diff")})
-show_df(tab_disp, digits=2)
+show_df(tab_disp, digits=2, height=38 * (len(tab_disp) + 1) + 4)
 st.caption(t("cmp.na_note"))
 
 th = theme()
@@ -63,6 +63,7 @@ g1.plotly_chart(charts.grouped_bars([t(f"sig.{x}") for x in axes],
                                     {f"A: {na}": [axis_std(A, x) for x in axes],
                                      f"B: {nb}": [axis_std(B, x) for x in axes]}, th, "m/s²",
                                     title=t("cmp.vib_std")), width="stretch", config=PLOTLY_CONFIG)
+g1.caption(t("cmp.std_note"))
 
 
 def cat_counts(a):

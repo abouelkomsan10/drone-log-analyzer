@@ -23,6 +23,8 @@ st.info("🔒 " + t("upload.privacy"))
 def _imported(flight) -> None:
     """Register the flight, then rerun so the sidebar shows it as active."""
     add_flight(flight)
+    # a fresh uploader key gives an empty uploader for the next file
+    st.session_state.uploader_gen = st.session_state.get("uploader_gen", 0) + 1
     st.session_state.flash = (t("upload.imported", name=flight.name, n=len(flight.available_signals())),
                               list(flight.preprocessing))
     st.rerun()
@@ -39,7 +41,8 @@ tab_up, tab_demo, tab_lib = st.tabs([t("upload.tab_upload"), t("upload.tab_demo"
 
 with tab_up:
     up = st.file_uploader(t("upload.choose"), type=["ulg", "csv", "gz", "txt"], accept_multiple_files=False,
-                          help=t("upload.choose_help"))
+                          help=t("upload.choose_help"),
+                          key=f"log_uploader_{st.session_state.get('uploader_gen', 0)}")
     if up is not None:
         data = up.getvalue()
         try:

@@ -153,4 +153,7 @@ def state_transitions(flight: FlightLog) -> pd.DataFrame:
         idx = np.where(np.diff(v) != 0)[0] + 1
         for i in idx:
             rows.append({"t": float(t[i]), "signal": sig, "from": int(v[i - 1]), "to": int(v[i])})
-    return pd.DataFrame(rows, columns=["t", "signal", "from", "to"]).sort_values("t", kind="stable").reset_index(drop=True)
+    out = pd.DataFrame(rows, columns=["t", "signal", "from", "to"]).sort_values("t", kind="stable")
+    out["from"] = out["from"].astype("Int64")
+    out["to"] = out["to"].astype("Int64")
+    return out.reset_index(drop=True)
