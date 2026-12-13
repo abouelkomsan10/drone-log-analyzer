@@ -1,0 +1,48 @@
+# Port (8502) and bind address (127.0.0.1) are passed on the command line by
+# Start_DroneLog_Analyzer.bat, so this file also works unchanged on Streamlit Community Cloud.
+[server]
+maxUploadSize = 50
+enableXsrfProtection = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "type"
+
+[theme]
+font = "sans-serif"
+baseRadius = "medium"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#22d3ee"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#111a2e"
+textColor = "#e2e8f0"
+borderColor = "#1e293b"
+blueColor = "#3b82f6"
+orangeColor = "#f59e0b"
+redColor = "#ef4444"
+greenColor = "#10b981"
+
+[theme.dark.sidebar]
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#16213a"
+
+[theme.light]
+base = "light"
+primaryColor = "#0369a1"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#e9eef5"
+textColor = "#0f172a"
+borderColor = "#cbd5e1"
+blueColor = "#2563eb"
+orangeColor = "#b45309"
+redColor = "#dc2626"
+greenColor = "#047857"
+
+[theme.light.sidebar]
+backgroundColor = "#eef2f7"

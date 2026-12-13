@@ -1,0 +1,21 @@
+# Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local settings
+.streamlit/secrets.toml
+.env
+.claude/
+
+# Real-world flight logs are NOT redistributed (see docs/REAL_WORLD_EVALUATION.md)
+data/external/
+*.ulg
+
+# Generated outputs and launcher runtime files
+reports_out/
+*.log
+.server/

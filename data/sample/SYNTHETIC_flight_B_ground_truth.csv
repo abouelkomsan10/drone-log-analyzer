@@ -1,0 +1,7 @@
+t_start,t_end,kind,signal,magnitude,description
+120.0,122.0,voltage_sag,voltage_v,-1.5,abrupt -1.5 V sag for 2 s
+180.0,190.0,vibration_burst,accel_xyz,3.5,accelerometer noise x3.5 for 10 s
+230.0,232.5,telemetry_gap,imu,2.5,IMU rows removed for 2.5 s
+260.0,260.3,invalid_value,accel_x,400.0,accel_x saturated at 400 m/s² for 0.3 s
+300.0,302.0,altitude_glitch,alt_rel_m,8.0,"altitude +8 m step for 2 s, vertical speed unaffected"
+340.0,345.0,remaining_jump,remaining_pct,12.0,battery remaining +12 % for 5 s

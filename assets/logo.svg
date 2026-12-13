@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="DroneLog Analyzer">
+  <g transform="translate(32 32)" fill="none" stroke-linecap="round">
+    <circle r="27" stroke="#22d3ee" stroke-width="2" opacity="0.35"/>
+    <circle r="18" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+    <path d="M0 0 L19 -19" stroke="#22d3ee" stroke-width="2.5"/>
+    <path d="M0 0 A27 27 0 0 0 -19 -19" stroke="#38bdf8" stroke-width="3" opacity="0.8"/>
+    <g stroke="#e2e8f0" stroke-width="2.2">
+      <path d="M-7 -7 L7 7 M7 -7 L-7 7"/>
+      <circle cx="-9" cy="-9" r="4"/><circle cx="9" cy="-9" r="4"/>
+      <circle cx="-9" cy="9" r="4"/><circle cx="9" cy="9" r="4"/>
+    </g>
+    <circle r="2.6" fill="#f59e0b" stroke="none"/>
+  </g>
+  <text x="70" y="30" font-family="Segoe UI, Inter, sans-serif" font-size="21" font-weight="700" fill="#e2e8f0">DroneLog</text>
+  <text x="70" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="500" fill="#22d3ee" letter-spacing="2">ANALYZER</text>
+</svg>
