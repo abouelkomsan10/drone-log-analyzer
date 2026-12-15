@@ -90,6 +90,8 @@ docs/                   documentation (see below)
 
 [Project overview](docs/PROJECT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Data schema](docs/DATA_SCHEMA.md) · [Analytical methodology](docs/ANALYTICAL_METHODOLOGY.md) · [Academic case study](docs/ACADEMIC_CASE_STUDY.md) · [Real-world evaluation](docs/REAL_WORLD_EVALUATION.md) · [Test report](docs/TEST_REPORT.md) · [Deployment](docs/DEPLOYMENT.md) · [Portfolio materials](docs/PORTFOLIO_MATERIALS.md) · [Defense questions](docs/DEFENSE_QUESTIONS.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
 
+**Portfolio reports (PDF):** [English](docs/reports/DroneLog_Analyzer_Portfolio_Report_EN.pdf) · [Русский](docs/reports/DroneLog_Analyzer_Portfolio_Report_RU.pdf)
+
 ## Privacy
 
 Uploaded files are processed in memory, per browser session, and are never written to disk. Only the public synthetic demo data is cached across sessions. Latitude/longitude and device identifiers (`sys_uuid`) are never imported from ULog files. Real flight logs used for evaluation are **not** in this repository.

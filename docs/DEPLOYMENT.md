@@ -34,9 +34,9 @@ The repository is ready for Community Cloud:
 ### Steps (after approval)
 
 1. Create the GitHub repository `abouelkomsan10/drone-log-analyzer` and push `main` (see below).
-2. On https://share.streamlit.io: *Create app* → repository `abouelkomsan10/drone-log-analyzer`, branch `main`, file `app.py`, custom subdomain `drone-log-analyzer` (if available), *Advanced settings* → Python 3.12.
+2. On https://share.streamlit.io: *Create app* → repository `abouelkomsan10/drone-log-analyzer`, branch `main`, file `app.py`, custom subdomain `dronelog-analyzer` (`drone-log-analyzer` is taken by another app), *Advanced settings* → Python 3.12.
 3. After it starts, verify it from a **signed-out** browser. The automated suite uses a fresh browser profile (= signed out) and can target the public URL:
-   `python scripts/e2e_browser_qa.py --base https://drone-log-analyzer.streamlit.app --out docs/qa_cloud`
+   `python scripts/e2e_browser_qa.py --base https://<your-subdomain>.streamlit.app/~/+ --out docs/qa_cloud` (the `/~/+` path serves the app itself without Streamlit's outer frame)
    (it exercises every page, control, language, theme, viewport, uploads and downloads).
 4. Only after that verification, add the *Live demo* link to both README files.
 
@@ -57,5 +57,7 @@ gh repo create abouelkomsan10/drone-log-analyzer --public --source . --remote or
 ```powershell
 gh release create v1.0.0 --title "DroneLog Analyzer v1.0.0" --notes-file docs/RELEASE_NOTES.md
 ```
+
+**Status 2026-12-16:** GitHub is published (repository, release v1.0.0, CI green on Ubuntu). The app is **not deployed yet**. The preferred address `drone-log-analyzer.streamlit.app` belongs to an *unrelated* Streamlit app (verified in a signed-out browser: it accepts BIN/LOG files and asks for battery-cell settings), so a different subdomain must be chosen, e.g. `dronelog-analyzer` (it reported "does not exist" on 2026-12-16).
 
 Streamlit Community Cloud needs the owner to sign in at https://share.streamlit.io with GitHub and click *Create app* (an account authorisation that cannot be automated here).

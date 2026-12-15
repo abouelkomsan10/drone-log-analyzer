@@ -53,4 +53,4 @@ python -m venv .venv
 
 ## Документация и лицензия
 
-Документация находится в каталоге [docs/](docs/); материалы для портфолио на русском — в [docs/PORTFOLIO_MATERIALS.md](docs/PORTFOLIO_MATERIALS.md). Код распространяется по лицензии MIT ([LICENSE](LICENSE)).
+Документация находится в каталоге [docs/](docs/); материалы для портфолио на русском — в [docs/PORTFOLIO_MATERIALS.md](docs/PORTFOLIO_MATERIALS.md). Отчёты для портфолио (PDF): [русский](docs/reports/DroneLog_Analyzer_Portfolio_Report_RU.pdf), [английский](docs/reports/DroneLog_Analyzer_Portfolio_Report_EN.pdf). Код распространяется по лицензии MIT ([LICENSE](LICENSE)).
