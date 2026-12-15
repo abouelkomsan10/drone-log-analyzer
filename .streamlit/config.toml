@@ -19,7 +19,6 @@ font = "sans-serif"
 baseRadius = "medium"
 
 [theme.dark]
-base = "dark"
 primaryColor = "#22d3ee"
 backgroundColor = "#0b1220"
 secondaryBackgroundColor = "#111a2e"
@@ -35,7 +34,6 @@ backgroundColor = "#0f172a"
 secondaryBackgroundColor = "#16213a"
 
 [theme.light]
-base = "light"
 primaryColor = "#0369a1"
 backgroundColor = "#f8fafc"
 secondaryBackgroundColor = "#e9eef5"

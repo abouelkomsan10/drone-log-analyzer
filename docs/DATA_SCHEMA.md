@@ -70,9 +70,10 @@ See [`data/templates/telemetry_template.csv`](../data/templates/telemetry_templa
 ## Normalisation pipeline (`normalize_stream`)
 
 1. Non-numeric or non-finite timestamps → row removed (count noted).
-2. Out-of-order timestamps → stable sort (count noted).
-3. **Exact** duplicate rows → removed (count noted). Duplicate timestamps with *different* values are kept and reported, because neither sample can be preferred.
-4. Rows with no value for any of the stream's signals → removed.
+2. Implausible timestamps, more than 24 h from the stream's median time (seen in corrupted logs, e.g. −7·10¹⁰ s) → row removed (count noted). Logged messages outside the data time span ±60 s are removed the same way.
+3. Out-of-order timestamps → stable sort (count noted).
+4. **Exact** duplicate rows → removed (count noted). Duplicate timestamps with *different* values are kept and reported, because neither sample can be preferred.
+5. Rows with no value for any of the stream's signals → removed.
 
 No interpolation, filling or smoothing happens here.
 

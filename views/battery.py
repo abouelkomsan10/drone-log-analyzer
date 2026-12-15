@@ -3,7 +3,8 @@
 import streamlit as st
 
 from components.state import analysis_for, theme, tr
-from components.ui import PLOTLY_CONFIG, flight_badges, fmt, metric_grid, page_header, require_flight, show_df, signal_labels
+from components.ui import (PLOTLY_CONFIG, flight_badges, fmt, md_escape, metric_grid, page_header, require_flight,
+                           show_df, signal_labels)
 from core import charts
 from core.battery import power_series, remaining_increases, voltage_steps
 
@@ -34,7 +35,7 @@ c1.metric(t("metric.charge"), fmt(e.charge_mah, 0, "mAh"), help="Q = ∫ I dt", 
 c2.metric(t("battery.integrated"), fmt(e.integrated_s, 1, "s"), border=True)
 c3.metric(t("battery.excluded"), fmt(e.excluded_gap_s, 1, "s"), help=t("battery.excluded_help"), border=True)
 for n in e.notes:
-    st.caption("ℹ️ " + n)
+    st.caption("ℹ️ " + md_escape(n))
 
 labels = signal_labels(t)
 p = power_series(flight)

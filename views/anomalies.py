@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from components.state import analysis_for, theme, tr
-from components.ui import PLOTLY_CONFIG, flight_badges, fmt, page_header, require_flight, show_df
+from components.ui import PLOTLY_CONFIG, flight_badges, fmt, md_escape, page_header, require_flight, show_df
 from core import charts
 from core.anomalies import CATEGORIES, ML_FEATURES, DetectionConfig, per_event_detection
 from core.explain import describe
@@ -82,7 +82,7 @@ else:
     pill = {"recorded": "dla-rec", "statistical": "dla-stat", "data_quality": "dla-dq", "ml": "dla-ml"}
     for an in shown[: int(max_show)]:
         d = describe(an, t)
-        head = f"{an.t_start:.1f}–{an.t_end:.1f} s · {d['kind']} · {an.signal}"
+        head = f"{an.t_start:.1f}–{an.t_end:.1f} s · {d['kind']} · {md_escape(an.signal)}"
         with st.expander(head):
             st.markdown(f"<span class='dla-pill {pill[an.category]}'>{html.escape(d['category'])}</span>"
                         f"<span class='dla-pill'>{html.escape(d['method'])}</span>", unsafe_allow_html=True)
@@ -91,7 +91,7 @@ else:
                         f"**{t('col.signal')}:** `{an.signal}`  \n"
                         f"**{t('anom.observed')}:** {fmt(an.observed, 3, an.unit)}")
             g2.markdown(f"**{t('anom.threshold')}:** {d['threshold']}")
-            st.markdown(f"**{t('anom.evidence')}:** {d['evidence']}")
+            st.markdown(f"**{t('anom.evidence')}:** {md_escape(d['evidence'])}")
             st.markdown(f"**{t('anom.suggestion')}:** {d['suggestion']}")
             st.caption(f"{t('anom.limitation')}: {d['limitation']}")
     if len(shown) > max_show:

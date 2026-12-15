@@ -47,6 +47,7 @@
  "anom.threshold": "Threshold / baseline",
  "anom.time": "Time",
  "anom.title": "Anomaly Detection",
+ "app.loading": "Loading the analysis engine and the synthetic demo flights… The first visit after a server start can take 10–20 seconds.",
  "app.tagline": "Understand your flight. Investigate anomalies.",
  "app.title_ru": "Система анализа полётных данных и диагностики беспилотных летательных аппаратов",
  "battery.checks": "Consistency checks",

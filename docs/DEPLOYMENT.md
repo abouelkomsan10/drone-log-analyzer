@@ -18,7 +18,7 @@ The repository is ready for Community Cloud:
 
 | Requirement | How it is met |
 |---|---|
-| Linux, Python 3.12 | pure-Python dependencies with Linux wheels; choose **Python 3.12** under *Advanced settings* when creating the app |
+| Linux, Python 3.12 | verified: `pip download --platform manylinux… --python-version 3.12 --only-binary=:all: -r requirements.txt` resolves binary wheels for all 7 packages (no compilation needed); choose **Python 3.12** under *Advanced settings* when creating the app |
 | Entry point | `app.py` |
 | Dependencies | `requirements.txt` (pinned) |
 | Upload limit | `.streamlit/config.toml` → `server.maxUploadSize = 50` (MB) |
@@ -28,13 +28,16 @@ The repository is ready for Community Cloud:
 | No persistent storage of uploads | uploads live only in `st.session_state` in memory |
 | No cross-session caching of private data | `st.cache_resource` is used only for the public synthetic demo flights |
 | Privacy notice | sidebar and upload page warn against uploading sensitive logs |
-| Memory | ≤ 4 flights per session; one analysis per flight; one raw CSV kept during mapping |
+| Memory | ≤ 4 flights per session; one analysis per flight; one raw CSV kept during mapping. Measured locally: ≈ 1 s analysis and ≤ 60 MB peak allocation per flight; server working set ≈ 320 MB after the full browser QA suite (many sessions) |
+| Session isolation | verified in a real browser: an upload in one session is not visible in another |
 
 ### Steps (after approval)
 
 1. Create the GitHub repository `abouelkomsan10/drone-log-analyzer` and push `main` (see below).
 2. On https://share.streamlit.io: *Create app* → repository `abouelkomsan10/drone-log-analyzer`, branch `main`, file `app.py`, custom subdomain `drone-log-analyzer` (if available), *Advanced settings* → Python 3.12.
-3. After it starts: from a **signed-out** browser, open every page, load the demo flights, upload a CSV and a ULog, generate and download the report and the CSVs, and check the language and theme switches.
+3. After it starts, verify it from a **signed-out** browser. The automated suite uses a fresh browser profile (= signed out) and can target the public URL:
+   `python scripts/e2e_browser_qa.py --base https://drone-log-analyzer.streamlit.app --out docs/qa_cloud`
+   (it exercises every page, control, language, theme, viewport, uploads and downloads).
 4. Only after that verification, add the *Live demo* link to both README files.
 
 ## GitHub (prepared, **not pushed**)
@@ -42,9 +45,17 @@ The repository is ready for Community Cloud:
 * Local repository with a repo-only identity: `Ahmed AboAlkomsan <239212026+abouelkomsan10@users.noreply.github.com>`.
 * `.gitignore` excludes `.venv/`, `data/external/` and `*.ulg` (real logs), secrets, `.claude/`, caches.
 * CI: `.github/workflows/ci.yml` (Ubuntu, Python 3.12, regenerates synthetic labels, runs pytest).
+* GitHub CLI on this machine is signed in as `abouelkomsan10` (repo, workflow scopes); the repository name `drone-log-analyzer` was free on 2026-12-15.
+* Release text: [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 Publishing commands (run only after approval):
 
 ```powershell
-gh repo create abouelkomsan10/drone-log-analyzer --public --source . --remote origin --push
+gh repo create abouelkomsan10/drone-log-analyzer --public --source . --remote origin --push --description "Post-flight analysis of PX4 ULog/CSV drone telemetry: metrics, battery energy, vibration spectra, explainable anomaly detection, HTML reports (EN/RU)"
 ```
+
+```powershell
+gh release create v1.0.0 --title "DroneLog Analyzer v1.0.0" --notes-file docs/RELEASE_NOTES.md
+```
+
+Streamlit Community Cloud needs the owner to sign in at https://share.streamlit.io with GitHub and click *Create app* (an account authorisation that cannot be automated here).

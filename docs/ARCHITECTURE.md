@@ -89,5 +89,7 @@ flowchart TD
 
 * Upload size limit: 50 MB (`server.maxUploadSize` and `validation.MAX_UPLOAD_BYTES`).
 * All report text is HTML-escaped. CSV text cells starting with `= + - @ \t \r \n | %` are prefixed with `'`.
+* Text that comes from an uploaded file (file names, CSV column names in error messages, log messages) is Markdown-escaped (`components.ui.md_escape`) before reaching `st.markdown`/`st.error`. Labels in Plotly charts (legend, hover) are HTML-escaped.
+* Corrupted timestamps (> 24 h from a stream's median) are dropped during normalisation instead of crashing later analyses.
 * The server binds to 127.0.0.1 locally. XSRF protection stays on.
 * The launcher identifies its own server through `static/dronelog_id.txt`, so it never kills or reuses other applications.

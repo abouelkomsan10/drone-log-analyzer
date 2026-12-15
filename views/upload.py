@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from components.state import MAX_FLIGHTS, add_demo_flights, add_flight, flight_label, remove_flight, tr
-from components.ui import page_header, show_df
+from components.ui import md_escape, page_header, show_df
 from core.csv_loader import (ACCEL_UNITS, ALT_UNITS, CSV_TARGETS, GYRO_UNITS, REMAINING_UNITS, SPEED_UNITS,
                              TIME_UNITS, VSPEED_SIGN, CsvMapping, csv_to_flight, guess_time_unit,
                              read_csv_bytes, suggest_mapping)
@@ -32,9 +32,9 @@ def _imported(flight) -> None:
 
 flash = st.session_state.pop("flash", None)
 if flash:
-    st.success(flash[0])
+    st.success(md_escape(flash[0]))
     for note in flash[1]:
-        st.caption("• " + note)
+        st.caption("• " + md_escape(note))
     st.page_link("views/overview.py", label=t("nav.overview"), icon=":material/dashboard:")
 
 tab_up, tab_demo, tab_lib = st.tabs([t("upload.tab_upload"), t("upload.tab_demo"), t("upload.tab_library")])
@@ -48,10 +48,10 @@ with tab_up:
         try:
             kind = detect_format(up.name, data)
         except LogValidationError as exc:
-            st.error(f"❌ {exc}")
+            st.error(f"❌ {md_escape(exc)}")
             st.stop()
         sha = sha256_bytes(data)
-        st.caption(f"{up.name} · {len(data) / 1e6:.2f} MB · {kind.upper()} · SHA-256 {sha[:16]}…")
+        st.caption(f"{md_escape(up.name)} · {len(data) / 1e6:.2f} MB · {kind.upper()} · SHA-256 {sha[:16]}…")
 
         if kind == "ulog":
             if st.button(t("upload.import_ulog"), type="primary", icon=":material/flight_takeoff:"):
@@ -59,7 +59,7 @@ with tab_up:
                     try:
                         flight = parse_ulog(data, up.name)
                     except LogValidationError as exc:
-                        st.error(f"❌ {exc}")
+                        st.error(f"❌ {md_escape(exc)}")
                         st.stop()
                 _imported(flight)
         else:
@@ -69,7 +69,7 @@ with tab_up:
                     cache.clear()  # keep at most one raw CSV in memory
                     cache[sha] = read_csv_bytes(data, up.name)
                 except LogValidationError as exc:
-                    st.error(f"❌ {exc}")
+                    st.error(f"❌ {md_escape(exc)}")
                     st.stop()
             df = cache[sha]
             st.markdown(f"**{t('upload.preview')}** ({len(df):,} × {df.shape[1]})")
@@ -103,7 +103,7 @@ with tab_up:
                                        format_func=lambda x: t(f"upload.rem_{x}"))
             dup = [c for c in set(chosen.values()) if list(chosen.values()).count(c) > 1]
             if dup:
-                st.warning(t("upload.duplicate_mapping", cols=", ".join(dup)))
+                st.warning(md_escape(t("upload.duplicate_mapping", cols=", ".join(dup))))
             if st.button(t("upload.import_csv"), type="primary", icon=":material/table_view:",
                          disabled="time" not in chosen):
                 mapping = CsvMapping(columns=chosen, time_unit=time_unit, alt_unit=alt_unit, speed_unit=speed_unit,
@@ -113,7 +113,7 @@ with tab_up:
                     with st.spinner(t("upload.parsing")):
                         flight = csv_to_flight(df, mapping, up.name, sha)
                 except LogValidationError as exc:
-                    st.error(f"❌ {exc}")
+                    st.error(f"❌ {md_escape(exc)}")
                     st.stop()
                 st.session_state.csv_cache.clear()
                 _imported(flight)

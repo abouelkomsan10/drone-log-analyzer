@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from components.state import analysis_for, theme, tr
-from components.ui import (PLOTLY_CONFIG, disclaimer, flight_badges, fmt, metric_grid, page_header,
+from components.ui import (PLOTLY_CONFIG, disclaimer, flight_badges, fmt, md_escape, metric_grid, page_header,
                            require_flight, show_df, signal_labels)
 from core import charts
 from core.flight_metrics import state_transitions
@@ -80,7 +80,7 @@ with st.expander(t("overview.available_signals")):
 with st.expander(t("overview.field_map")):
     show_df(pd.DataFrame([vars(x) for x in flight.field_map]))
     if flight.preprocessing:
-        st.markdown("\n".join(f"- {n}" for n in flight.preprocessing))
+        st.markdown("\n".join(f"- {md_escape(n)}" for n in flight.preprocessing))
     if flight.metadata:
         show_df(pd.DataFrame({"key": list(flight.metadata), "value": list(flight.metadata.values())}))
 disclaimer(t)

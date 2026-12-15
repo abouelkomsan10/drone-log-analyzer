@@ -132,3 +132,47 @@ def test_widget_keys_do_not_collide_with_state_keys():
         form_keys = set(re.findall(r"st\.form\(\"([^\"]+)\"", src))
         widget_keys = set(re.findall(r"key=\"([^\"]+)\"", src))
         assert not (form_keys | widget_keys) & state_keys, f.name
+
+
+def test_streamlit_config_has_only_valid_options():
+    """Regression: theme.dark.base / theme.light.base were silently ignored by Streamlit 1.68."""
+    import tomllib
+    from streamlit import config
+    config.get_config_options()
+    valid = set(config._config_options)
+    data = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+
+    def flat(d, prefix=""):
+        for k, v in d.items():
+            if isinstance(v, dict):
+                yield from flat(v, f"{prefix}{k}.")
+            else:
+                yield f"{prefix}{k}"
+    keys = list(flat(data))
+    assert keys and not [k for k in keys if k not in valid], [k for k in keys if k not in valid]
+    assert data["server"]["maxUploadSize"] == 50
+
+
+def test_flight_library_is_capped_and_keeps_active():
+    """At most MAX_FLIGHTS per session; the oldest *inactive* flight is dropped first."""
+    from streamlit.testing.v1 import AppTest
+
+    def script():
+        import streamlit as st
+        from components.state import MAX_FLIGHTS, add_flight
+        from tests.conftest import make_flight
+        st.session_state.setdefault("flights", {})
+        st.session_state.setdefault("active", None)
+        st.session_state.setdefault("analyses", {})
+        for i in range(MAX_FLIGHTS + 2):
+            f = make_flight({"position": {"t": [0.0, 1.0], "alt_rel_m": [0.0, float(i)]}}, name=f"f{i}")
+            f.source_sha256 = f"{i:064d}"
+            add_flight(f, make_active=(i == 0))
+        st.session_state.result = (len(st.session_state.flights), st.session_state.active,
+                                   sorted(e["flight"].name for e in st.session_state.flights.values()))
+
+    at = AppTest.from_function(script, default_timeout=60)
+    at.run()
+    assert not at.exception
+    n, active, names = at.session_state["result"]
+    assert n == 4 and "f0" in names and active.startswith("f0:")

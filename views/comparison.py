@@ -1,5 +1,7 @@
 """Page 6 - Flight Comparison."""
 
+import html
+
 import pandas as pd
 import streamlit as st
 
@@ -30,6 +32,8 @@ st.warning(t("cmp.caveat"))
 with st.spinner(t("common.analyzing")):
     A, B = analysis_for(fa), analysis_for(fb)
 na, nb = A.flight.name, B.flight.name
+# chart trace names: Plotly renders a subset of HTML in legends, so escape file-derived names
+ca, cb = html.escape(na), html.escape(nb)
 if A.flight.is_synthetic or B.flight.is_synthetic:
     st.caption("🧪 " + t("cmp.synthetic_note"))
 
@@ -45,7 +49,7 @@ th = theme()
 st.subheader(t("cmp.charts"))
 for sig, unit in (("alt_rel_m", "m"), ("speed_h_mps", "m/s"), ("remaining_pct", "%"), ("voltage_v", "V")):
     if A.flight.has(sig) or B.flight.has(sig):
-        fig = charts.comparison_overlay([(f"A: {na}", aligned_series(A, sig)), (f"B: {nb}", aligned_series(B, sig))],
+        fig = charts.comparison_overlay([(f"A: {ca}", aligned_series(A, sig)), (f"B: {cb}", aligned_series(B, sig))],
                                         sig, th, unit, title=t(f"sig.{sig}"))
         st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 
@@ -60,8 +64,8 @@ def axis_std(a, ax):
 
 
 g1.plotly_chart(charts.grouped_bars([t(f"sig.{x}") for x in axes],
-                                    {f"A: {na}": [axis_std(A, x) for x in axes],
-                                     f"B: {nb}": [axis_std(B, x) for x in axes]}, th, "m/s²",
+                                    {f"A: {ca}": [axis_std(A, x) for x in axes],
+                                     f"B: {cb}": [axis_std(B, x) for x in axes]}, th, "m/s²",
                                     title=t("cmp.vib_std")), width="stretch", config=PLOTLY_CONFIG)
 g1.caption(t("cmp.std_note"))
 
@@ -72,7 +76,7 @@ def cat_counts(a):
 
 
 g2.plotly_chart(charts.grouped_bars([t(f"cat_{c}") for c in CATEGORIES],
-                                    {f"A: {na}": cat_counts(A), f"B: {nb}": cat_counts(B)}, th, t("cmp.count"),
+                                    {f"A: {ca}": cat_counts(A), f"B: {cb}": cat_counts(B)}, th, t("cmp.count"),
                                     title=t("cmp.findings")), width="stretch", config=PLOTLY_CONFIG)
 st.download_button(t("cmp.export"), to_csv_bytes(tab.assign(flight_a=na, flight_b=nb)),
                    file_name=f"comparison_{na}_vs_{nb}.csv", mime="text/csv", icon=":material/download:")

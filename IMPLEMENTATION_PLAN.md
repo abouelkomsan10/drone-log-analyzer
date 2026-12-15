@@ -1,6 +1,6 @@
 # Implementation plan and progress
 
-Status as of 2026-12-13. ✔ = done and verified, ◐ = prepared but not executed, ✗ = not done.
+Status as of 2026-12-15 (after the final QA pass). ✔ = done and verified, ◐ = prepared but not executed, ✗ = not done.
 
 ## Phase 1: foundation
 * ✔ Environment: Python 3.12.10 venv, pinned dependencies; port 8502 (8501 belongs to another project and was left untouched)
@@ -24,15 +24,19 @@ Status as of 2026-12-13. ✔ = done and verified, ◐ = prepared but not execute
 ## Phase 4: evaluation and testing
 * ✔ Real-world evaluation: 3 public PX4 logs, independent verification (all comparisons agree)
 * ✔ Synthetic evaluation: precision/recall/F1 (generated tables)
-* ✔ 88 automated tests passing (incl. page rendering in EN/RU)
-* ✔ Real-browser testing (CSV and ULog uploads, all pages, report), 14 screenshots
-* ✔ Russian translation (403 keys, parity tested)
+* ✔ 121 automated tests passing (incl. page rendering in EN/RU, edge cases, security regressions)
+* ✔ Real-browser E2E suite: 226 checks passed (pages, controls, languages, themes, viewports, uploads, downloads, session isolation)
+* ✔ Independent verification of calculations: real logs 30/30, synthetic 22/22
+* ✔ 15 screenshots captured from the final application
+* ✔ Russian translation (404 keys, parity tested)
+* ✔ Final QA: 8 defects found and fixed with regression tests (see docs/TEST_REPORT.md §3)
 
 ## Phase 5: delivery
 * ✔ Documentation (README ×2, 10 docs, generated result tables)
 * ✔ Windows launcher, executed for: fresh start, reuse, foreign-port refusal
 * ◐ GitHub Actions CI: workflow written, not run (repository not pushed)
-* ◐ Streamlit Community Cloud: prepared, not deployed (awaiting approval)
+* ◐ Streamlit Community Cloud: prepared (Linux wheels verified), not deployed (awaiting approval and owner sign-in)
+* ◐ GitHub release v1.0.0: notes written (docs/RELEASE_NOTES.md), not published
 * ✗ Public GitHub repository and Live Demo link (require owner approval)
 
 ## Possible future work (not started)

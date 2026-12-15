@@ -27,6 +27,29 @@ PASSED tests/test_analysis.py::test_prf_and_evaluation
 PASSED tests/test_analysis.py::test_synthetic_demo_evaluation_rules_find_all_events
 PASSED tests/test_analysis.py::test_comparison_table
 PASSED tests/test_analysis.py::test_comparison_handles_missing_signals
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[single_sample_each]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[identical_timestamps]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[all_nan_signal]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[negative_time]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[only_state]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[never_airborne]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[constant_signals]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[huge_values_and_inf]
+PASSED tests/test_edge_cases.py::test_degenerate_flights_do_not_crash[huge_gap]
+PASSED tests/test_edge_cases.py::test_never_airborne_reports_zero_and_no_vibration_flags
+PASSED tests/test_edge_cases.py::test_constant_signals_no_false_alarms
+PASSED tests/test_edge_cases.py::test_huge_gap_energy_excluded
+PASSED tests/test_edge_cases.py::test_inf_and_absurd_values_flagged_invalid
+PASSED tests/test_edge_cases.py::test_odd_csv_inputs_fail_cleanly_or_load[t,alt\n0,1\n]
+PASSED tests/test_edge_cases.py::test_odd_csv_inputs_fail_cleanly_or_load[t,alt\n0,1\n0,1\n0,1\n]
+PASSED tests/test_edge_cases.py::test_odd_csv_inputs_fail_cleanly_or_load[t,alt\n1,\n2,\n3,\n]
+PASSED tests/test_edge_cases.py::test_odd_csv_inputs_fail_cleanly_or_load[t;alt\n0;1,5\n1;2,5\n]
+PASSED tests/test_edge_cases.py::test_odd_csv_inputs_fail_cleanly_or_load[\xff\xfet\x00,\x00a\x00l\x00t\x00\n\x000\x00,\x001\x00\n\x001\x00,\x002\x00\n\x00]
+PASSED tests/test_edge_cases.py::test_truncated_real_logs[0.1]
+PASSED tests/test_edge_cases.py::test_truncated_real_logs[0.5]
+PASSED tests/test_edge_cases.py::test_truncated_real_logs[0.9]
+PASSED tests/test_edge_cases.py::test_bitflipped_real_log_fails_cleanly_or_parses
+PASSED tests/test_edge_cases.py::test_implausible_timestamps_removed_and_noted
 PASSED tests/test_parsing.py::test_ulog_parses_known_flight
 PASSED tests/test_parsing.py::test_ulog_relative_altitude_uses_takeoff_reference
 PASSED tests/test_parsing.py::test_ulog_unit_conversions
@@ -86,4 +109,14 @@ PASSED tests/test_reporting_and_app.py::test_page_renders_without_exception[view
 PASSED tests/test_reporting_and_app.py::test_page_renders_without_exception[views/report.py-en]
 PASSED tests/test_reporting_and_app.py::test_page_renders_without_exception[views/report.py-ru]
 PASSED tests/test_reporting_and_app.py::test_widget_keys_do_not_collide_with_state_keys
-88 passed in 25.54s
+PASSED tests/test_reporting_and_app.py::test_streamlit_config_has_only_valid_options
+PASSED tests/test_reporting_and_app.py::test_flight_library_is_capped_and_keeps_active
+PASSED tests/test_security.py::test_md_escape_neutralises_markdown[![x](http://example.invalid/t.png) [click](http://example.invalid) $x^2$ <b>bold</b>]
+PASSED tests/test_security.py::test_md_escape_neutralises_markdown[a_b*c`d|e#f]
+PASSED tests/test_security.py::test_md_escape_neutralises_markdown[1.5 m]
+PASSED tests/test_security.py::test_md_escape_neutralises_markdown[]
+PASSED tests/test_security.py::test_plotly_hover_text_is_escaped
+PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/overview.py]
+PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/anomalies.py]
+PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/battery.py]
+121 passed in 48.69s

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -11,6 +13,18 @@ from core.telemetry import SIGNALS, FlightLog
 
 PLOTLY_CONFIG = {"displaylogo": False, "scrollZoom": False,
                  "modeBarButtonsToRemove": ["lasso2d", "select2d"]}
+
+
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()#+\-!|<>~$])")
+
+
+def md_escape(text) -> str:
+    """Escape Markdown/LaTeX control characters in text that comes from an uploaded file.
+
+    st.markdown/st.caption/st.error render Markdown: without escaping, a crafted file name,
+    CSV column or log message could render links, images (external requests) or formulas.
+    """
+    return _MD_SPECIAL.sub(r"\\\1", str(text))
 
 
 def fmt(x, digits: int = 1, unit: str = "") -> str:
@@ -35,7 +49,7 @@ def page_header(title: str, subtitle: str = "") -> None:
 def flight_badges(flight: FlightLog, tr: Translator) -> None:
     cols = st.columns([5, 2])
     with cols[0]:
-        st.markdown(f"**{tr('common.active_flight')}:** `{flight.name}` · {flight.source_type.upper()}")
+        st.markdown(f"**{tr('common.active_flight')}:** {md_escape(flight.name)} · {flight.source_type.upper()}")
     with cols[1]:
         if flight.is_synthetic:
             st.badge(tr("common.synthetic_tag"), icon=":material/science:", color="orange")

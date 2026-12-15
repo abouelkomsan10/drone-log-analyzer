@@ -8,6 +8,8 @@ Charts never use two y-axes; different units go into stacked subplots.
 
 from __future__ import annotations
 
+import html
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -100,7 +102,8 @@ def _message_lines(fig: go.Figure, flight: FlightLog, theme: str, rows: int, lab
         # invisible markers on the first row carry the hover text
         fig.add_trace(go.Scatter(x=w["t"], y=[None] * len(w), mode="markers", name=label,
                                  marker=dict(color=p["warning"], symbol="triangle-down", size=10),
-                                 text=w["level_name"] + ": " + w["text"].astype(str),
+                                 # log text is file content: escape it, Plotly renders HTML in hover labels
+                                 text=(w["level_name"] + ": " + w["text"].astype(str)).map(html.escape),
                                  hovertemplate="%{text}<extra></extra>", showlegend=False), row=1, col=1)
 
 
@@ -128,7 +131,14 @@ def stacked_signals(flight: FlightLog, rows: list[list[str]], theme: str, *, lab
         _airborne_shapes(fig, airborne.intervals, theme, len(rows))
     if messages_label:
         _message_lines(fig, flight, theme, len(rows), messages_label)
-    return style(fig, theme, height=max(260, height_per_row * len(rows) + 60))
+    height = max(260, height_per_row * len(rows) + 60)
+    fig = style(fig, theme, height=height + 40)
+    # Legend below the time axis: above the plot it collides with the first subplot title when it
+    # wraps on narrow (phone) screens. Offset is fixed in pixels: y is a fraction of the plot height.
+    plot_h = height + 40 - 56 - 80
+    fig.update_layout(margin=dict(t=56, b=80),  # t: room for the Plotly toolbar above the first title
+                      legend=dict(orientation="h", yanchor="top", x=0, y=-52 / plot_h))
+    return fig
 
 
 def series_chart(df: pd.DataFrame, x: str, ys: list[tuple[str, str]], theme: str, *, y_title: str,

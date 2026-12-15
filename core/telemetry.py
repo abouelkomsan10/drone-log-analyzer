@@ -67,6 +67,7 @@ STREAMS: tuple[str, ...] = (
 LEVEL_NAMES = {0: "EMERGENCY", 1: "ALERT", 2: "CRITICAL", 3: "ERROR",
                4: "WARNING", 5: "NOTICE", 6: "INFO", 7: "DEBUG"}
 WARNING_LEVEL = 4  # messages with level <= 4 are counted as warnings/errors
+MAX_TIME_SPREAD_S = 86_400.0  # samples further than this from a stream's median time are corrupt
 
 
 @dataclass
@@ -153,6 +154,15 @@ def normalize_stream(df: pd.DataFrame, stream: str, notes: list[str]) -> pd.Data
     df = df[np.isfinite(df["t"].to_numpy(dtype=float))]
     if len(df) < n0:
         notes.append(f"{stream}: removed {n0 - len(df)} rows with missing/invalid timestamp")
+    # Corrupted files can carry absurd timestamps (e.g. -7e10 s). A flight log never spans more
+    # than a day, so samples further than MAX_TIME_SPREAD_S from the stream median are dropped.
+    if len(df):
+        med = float(np.median(df["t"].to_numpy(dtype=float)))
+        far = (df["t"] - med).abs() > MAX_TIME_SPREAD_S
+        if far.any():
+            notes.append(f"{stream}: removed {int(far.sum())} rows with implausible timestamps "
+                         f"(> {MAX_TIME_SPREAD_S / 3600:.0f} h from the stream median; corrupted data)")
+            df = df[~far]
     if not df["t"].is_monotonic_increasing:
         n_back = int((np.diff(df["t"].to_numpy()) < 0).sum())
         notes.append(f"{stream}: {n_back} out-of-order timestamps; rows sorted by time")
@@ -264,6 +274,14 @@ def build_flight(name: str, source_type: str, raw_streams: dict[str, pd.DataFram
         norm = normalize_stream(df, stream, notes)
         if len(norm):
             streams[stream] = norm
+    msgs = kwargs.get("messages")
+    if msgs is not None and len(msgs) and streams:
+        lo = min(float(d["t"].min()) for d in streams.values()) - 60.0
+        hi = max(float(d["t"].max()) for d in streams.values()) + 60.0
+        inside = msgs["t"].between(lo, hi)
+        if not inside.all():
+            notes.append(f"messages: removed {int((~inside).sum())} with timestamps outside the data time span")
+            kwargs["messages"] = msgs[inside].reset_index(drop=True)
     return FlightLog(name=name, source_type=source_type, streams=streams,
                      preprocessing=notes, **kwargs)
 

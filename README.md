@@ -21,13 +21,26 @@ DroneLog Analyzer is a post-flight analysis tool for civilian drone telemetry. I
 | **Flight Comparison** | Two flights side by side: metrics table, overlays aligned at take-off, vibration and findings charts |
 | **Diagnostic Report** | Self-contained HTML report (provenance, summary, statistics, battery, signals, findings, data quality, suggestions, limitations) and CSV exports protected against formula injection |
 
-Also included: English/Russian UI, light/dark themes, a Windows launcher, 88 automated tests, and GitHub Actions CI.
+Also included: English/Russian UI, light/dark themes, a Windows launcher, 121 automated tests, an automated real-browser QA suite, and GitHub Actions CI.
 
 ## Verified results
 
 * **Real PX4 logs** (three public CC-BY logs from PX4 Flight Review, kept outside the repository): every key metric matches an **independent re-implementation** written directly against PyULog/NumPy. On the two logs where the flight software logged `Takeoff detected` / `Landing detected`, the computed airborne time agrees with those messages to within 4 ms. See [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md).
 * **Synthetic ground truth** (9 labelled anomalies in 2 flights): rules found 9/9 events. Isolation Forest found 3/9 events with higher window precision (0.86–0.89). See [docs/synthetic_evaluation.md](docs/synthetic_evaluation.md). These synthetic scores show that the detectors work as designed. They are **not** a real-world accuracy claim.
-* **Tests:** 88 passed (`pytest`, Windows 11, Python 3.12.10). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+* **Synthetic verification:** an independent NumPy implementation agrees on 22/22 values. See [docs/synthetic_verification.md](docs/synthetic_verification.md).
+* **Tests:** 121 automated tests passed (`pytest`), and 226 real-browser checks passed in headless Google Chrome, covering every page and control, EN/RU, light/dark, mobile/tablet viewports, real and invalid uploads, and downloads (Windows 11, Python 3.12.10). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## Screenshots
+
+All screenshots were captured from the running application (`scripts/capture_screenshots.py`); real-log screenshots use the public PX4 log R3 (no coordinates are shown or imported).
+
+| Telemetry: vibration and Welch spectrum | Anomaly detection with synthetic ground truth |
+|---|---|
+| ![Vibration and spectrum](screenshots/04_telemetry_vibration_spectrum.png) | ![Anomaly detection](screenshots/06_anomaly_detection_synthetic.png) |
+| **Battery analysis of a real PX4 flight** | **Flight comparison** |
+| ![Battery](screenshots/10_battery_real_px4_log.png) | ![Comparison](screenshots/07_flight_comparison.png) |
+| **CSV column mapping** | **Russian UI · light theme · phone** |
+| ![CSV mapping](screenshots/02b_csv_column_mapping.png) | ![Russian](screenshots/12_anomalies_russian_ui.png) ![Light](screenshots/01_overview_synthetic_light.png) ![Mobile](screenshots/13_mobile_overview.png) |
 
 ## Quick start (Windows)
 
@@ -52,6 +65,8 @@ Run the tests: `python -m pip install -r requirements-dev.txt && python -m pytes
 
 Light/dark theme: ⋮ menu → *Settings*. Language: sidebar selector (or `?lang=ru` in the URL).
 
+**Troubleshooting.** The first visit after starting the server shows a loading notice. Loading can take 10–25 s when the project folder is synced by OneDrive; later visits are fast. If a page stays empty, try a private/incognito window: browser extensions that translate or rewrite pages can break Streamlit apps.
+
 ## Project structure
 
 ```
@@ -62,10 +77,11 @@ core/                   analysis code, no Streamlit imports
   ulog_parser.py csv_loader.py validation.py telemetry.py
   flight_metrics.py battery.py signal_analysis.py anomalies.py
   analysis.py comparison.py reporting.py charts.py explain.py i18n.py synthetic.py demo.py
-locales/                en.json, ru.json (403 keys each)
+locales/                en.json, ru.json (404 keys each)
 data/sample/            SYNTHETIC demo flights + ground-truth labels
 data/templates/         CSV template
-scripts/                generate_demo_data, verify_real_world_results, evaluate_synthetic, capture_screenshots
+scripts/                generate_demo_data, verify_real_world_results, verify_synthetic_calculations,
+                        evaluate_synthetic, e2e_browser_qa, capture_screenshots, cdp_browser
 tests/                  pytest suite + a minimal ULog writer for hand-verifiable logs
 docs/                   documentation (see below)
 ```

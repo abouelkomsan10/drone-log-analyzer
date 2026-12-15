@@ -10,13 +10,12 @@ from pathlib import Path
 
 import streamlit as st
 
-from components.state import active_flight, flight_label, init_state, tr
-from core.i18n import LANGUAGES
+from core.i18n import LANGUAGES, Translator  # light: JSON only
 
 ROOT = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="DroneLog Analyzer", page_icon=str(ROOT / "assets" / "icon.svg"),
-                   layout="wide", initial_sidebar_state="expanded")
+                   layout="wide", initial_sidebar_state="auto")  # auto: collapsed on phones
 
 CSS = """
 <style>
@@ -34,7 +33,17 @@ CSS = """
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
+# The first session after a server start imports pandas/SciPy/scikit-learn (~10 s on a cold
+# disk). Show a notice before those imports so the page is never an empty skeleton.
+_boot = st.empty()
+if "flights" not in st.session_state:
+    _q = st.query_params.get("lang")
+    _boot.info("⏳ " + Translator(st.session_state.get("lang", _q if _q in LANGUAGES else "en"))("app.loading"))
+
+from components.state import active_flight, flight_label, init_state, tr  # noqa: E402  (heavy imports)
+
 init_state()
+_boot.empty()
 t = tr()
 
 st.logo(str(ROOT / "assets" / "logo.svg"), size="large", icon_image=str(ROOT / "assets" / "icon.svg"))
