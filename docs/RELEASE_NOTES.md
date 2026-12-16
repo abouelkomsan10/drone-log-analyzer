@@ -10,7 +10,7 @@ First public release of a post-flight analysis tool for civilian UAV telemetry (
 * **Verification:** every key metric on three public PX4 logs matches an independent NumPy re-implementation, and airborne time matches the autopilot's own take-off/landing messages to within 5 ms. Synthetic flights are also checked against an independent implementation (all 22 values match).
 * **Evaluation:** on synthetic ground truth (9 labelled anomalies), the rules find 9/9 events and Isolation Forest finds 3/9 at higher window precision. These numbers check the implementation; they are not a real-world accuracy claim.
 * **Privacy:** uploads are processed in memory per session; coordinates and device IDs are never imported; text from uploaded files is escaped (Markdown, HTML); CSV exports are protected against formula injection.
-* **Quality:** 121 automated tests (pytest + Streamlit AppTest) and an automated real-browser suite (`scripts/e2e_browser_qa.py`): 226 checks across 7 pages, English/Russian, light/dark, 4 viewport sizes, real and invalid uploads, all downloads.
+* **Quality:** 128 automated tests (pytest + Streamlit AppTest) and an automated real-browser suite (`scripts/e2e_browser_qa.py`): 232 checks across 7 pages, English/Russian, light/dark, 4 viewport sizes, real and invalid uploads, all downloads.
 * **Bilingual:** English and Russian UI (404 translation keys, parity tested).
 
 ## Requirements

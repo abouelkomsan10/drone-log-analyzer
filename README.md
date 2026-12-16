@@ -23,15 +23,15 @@ DroneLog Analyzer is a post-flight analysis tool for civilian drone telemetry. I
 | **Flight Comparison** | Two flights side by side: metrics table, overlays aligned at take-off, vibration and findings charts |
 | **Diagnostic Report** | Self-contained HTML report (provenance, summary, statistics, battery, signals, findings, data quality, suggestions, limitations) and CSV exports protected against formula injection |
 
-Also included: English/Russian UI, light/dark themes, a Windows launcher, 121 automated tests, an automated real-browser QA suite, and GitHub Actions CI.
+Also included: English/Russian UI, light/dark themes, a Windows launcher, 128 automated tests, an automated real-browser QA suite, and GitHub Actions CI.
 
 ## Verified results
 
 * **Real PX4 logs** (three public CC-BY logs from PX4 Flight Review, kept outside the repository): every key metric matches an **independent re-implementation** written directly against PyULog/NumPy. On the two logs where the flight software logged `Takeoff detected` / `Landing detected`, the computed airborne time agrees with those messages to within 4 ms. See [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md).
 * **Synthetic ground truth** (9 labelled anomalies in 2 flights): rules found 9/9 events. Isolation Forest found 3/9 events with higher window precision (0.86–0.89). See [docs/synthetic_evaluation.md](docs/synthetic_evaluation.md). These synthetic scores show that the detectors work as designed. They are **not** a real-world accuracy claim.
 * **Synthetic verification:** an independent NumPy implementation agrees on 22/22 values. See [docs/synthetic_verification.md](docs/synthetic_verification.md).
-* **Tests:** 121 automated tests passed (`pytest`), and 226 real-browser checks passed in headless Google Chrome, covering every page and control, EN/RU, light/dark, mobile/tablet viewports, real and invalid uploads, and downloads (Windows 11, Python 3.12.10). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
-* **Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite against the public URL was **not completed**: it was stopped early, after 190 checks passed and 1 failed (the session-isolation check did not see an uploaded file appear in its own session; cause not investigated). All other test results come from the local application.
+* **Tests:** 128 automated tests passed (`pytest`), and 232 real-browser checks passed in headless Google Chrome, covering every page and control, EN/RU, light/dark, mobile/tablet viewports, real and invalid uploads, downloads and session isolation (Windows 11, Python 3.12.10). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+* **Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite was then run against the public URL: **232 of 232 checks passed** (same checks as locally, including three independent browser sessions with different uploaded logs).
 
 ## Screenshots
 

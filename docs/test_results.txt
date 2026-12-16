@@ -119,4 +119,11 @@ PASSED tests/test_security.py::test_plotly_hover_text_is_escaped
 PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/overview.py]
 PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/anomalies.py]
 PASSED tests/test_security.py::test_file_derived_text_not_rendered_as_markdown[views/battery.py]
-121 passed in 48.69s
+PASSED tests/test_session_isolation.py::test_uploaded_flights_are_isolated_between_sessions
+PASSED tests/test_session_isolation.py::test_csv_preview_cache_is_per_session
+PASSED tests/test_session_isolation.py::test_generated_report_is_per_session
+PASSED tests/test_session_isolation.py::test_same_file_in_two_sessions_is_two_separate_copies
+PASSED tests/test_session_isolation.py::test_shared_demo_cache_is_not_mutated_by_sessions
+PASSED tests/test_session_isolation.py::test_only_public_demo_data_is_cached_across_sessions
+PASSED tests/test_session_isolation.py::test_no_module_level_mutable_state_in_pages
+128 passed in 101.16s (0:01:41)

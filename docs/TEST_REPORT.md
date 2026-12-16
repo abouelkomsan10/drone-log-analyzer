@@ -1,17 +1,17 @@
 # Test report
 
-Final QA: 2026-12-15. Windows 11 Home (10.0.26300), Python 3.12.10, Google Chrome 159, Streamlit 1.68.0, pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyULog 1.4.0, pytest 9.2.0.
+Final QA: 2026-12-15; session-isolation fix and re-run of all suites: 2026-12-16. Windows 11 Home (10.0.26300), Python 3.12.10, Google Chrome 159, Streamlit 1.68.0, pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyULog 1.4.0, pytest 9.2.0.
 
 | Suite | Command | Result |
 |---|---|---|
-| Automated unit/integration/UI tests | `python -m pytest -q tests` | **121 passed, 0 failed, 0 skipped** ([raw output](test_results.txt)) |
-| Real-browser end-to-end suite | `python scripts/e2e_browser_qa.py` | **226 passed, 0 failed** of 226 checks ([results](qa/e2e_results.md)) |
+| Automated unit/integration/UI tests | `python -m pytest -q tests` | **128 passed, 0 failed, 0 skipped** ([raw output](test_results.txt)) |
+| Real-browser end-to-end suite | `python scripts/e2e_browser_qa.py` | **232 passed, 0 failed** of 232 checks ([results](qa/e2e_results.md)) |
 | Independent verification, real logs | `python scripts/verify_real_world_results.py data/external/*.ulg` | 30/30 comparisons agree + 2 text cross-checks ([table](real_world_verification.md)) |
 | Independent verification, synthetic | `python scripts/verify_synthetic_calculations.py` | 22/22 values match ([table](synthetic_verification.md)) |
 | Synthetic detection evaluation | `python scripts/evaluate_synthetic.py` | see [synthetic_evaluation.md](synthetic_evaluation.md) |
 | Linux installability | `pip download --platform manylinux… --python-version 3.12 --only-binary=:all: -r requirements.txt` | binary wheels found for all 7 packages |
-| GitHub Actions CI (Ubuntu) | `.github/workflows/ci.yml` | **117 passed, 4 skipped** (real-log tests; the logs are not in the repository) |
-| Public app, real-browser suite | `python scripts/e2e_browser_qa.py --base https://dronelog-analytics.streamlit.app/~/+` | **not completed**: stopped early after 190 passed, 1 failed (session isolation; cause not investigated) |
+| GitHub Actions CI (Ubuntu) | `.github/workflows/ci.yml` | **124 passed, 4 skipped** (real-log tests; the logs are not in the repository) |
+| Public app, real-browser suite | `python scripts/e2e_browser_qa.py --base https://dronelog-analytics.streamlit.app/~/+` | **232 passed, 0 failed** of 232 checks, 16 Dec 2026, revision 1.0.1 ([results](qa/cloud/e2e_results.md)) |
 
 ## 1. Automated tests (pytest)
 
@@ -22,6 +22,7 @@ Final QA: 2026-12-15. Windows 11 Home (10.0.26300), Python 3.12.10, Google Chrom
 | `test_reporting_and_app.py` | 35 | formula-injection sanitising; CSV export of original samples; HTML report escaping and value equality; Russian report; translation completeness; synthetic determinism; **all 7 pages render in English and Russian (AppTest)**; widget/session key collisions; **Streamlit config contains only valid options**; flight-library cap |
 | `test_edge_cases.py` | 23 | single samples, identical timestamps, all-NaN signals, negative time, state-only and never-airborne logs, constant signals, ±∞ and absurd values, huge gaps, odd CSVs (one row, only duplicates, empty column, decimal commas, UTF-16), **truncated real logs (10/50/90 %)**, **bit-flipped real log**, implausible timestamps; each through analyze → HTML report (EN/RU) → CSV exports → comparison |
 | `test_security.py` | 8 | Markdown/LaTeX escaping of file-derived text; Plotly hover-label escaping; crafted file name + log message rendered on Overview, Anomaly Detection and Battery pages without active links/images/HTML |
+| `test_session_isolation.py` | 7 | independent sessions in one process (shared caches really shared): two users upload a ULog and a CSV through the real Upload page and see only their own flight, analysis and HTML report; CSV preview cache per session; same file in two sessions = two separate copies; shared demo data not modified by any page; static guards: only the synthetic demo loaders are cached across sessions, no module-level containers in pages |
 
 The `test_edge_cases.py` real-log tests use the git-ignored logs in `data/external/`. Where those logs are missing (CI), they are skipped, not faked.
 
@@ -37,7 +38,7 @@ The `test_edge_cases.py` real-log tests use the git-ignored logs in `data/extern
 | Responsive | 1024×768, 768×1024 (touch) and 390×844 (mobile emulation): every page renders, no horizontal overflow; on phones the first load shows the content (sidebar collapsed) |
 | Uploads | synthetic A/B as `.csv.gz` through the mapping UI; the **three real PX4 logs**: parse, Overview shows the independently verified airborne time and energy, Telemetry/Signal/Battery/Anomaly/Report pages render; comparison of real flights; library cap |
 | Invalid files / edge cases | empty CSV, fake `.ulg`, binary `.csv`, CSV without time column, header only, single column, random bytes behind a ULog header, truncated real log, `.bin` extension, 51 MB file |
-| Privacy | an upload in one browser session is **not** visible in a second session |
+| Privacy | three independent Chrome instances: users 1 and 2 upload different real logs and each sees only its own flight and its verified Overview values; a third session opened afterwards sees only the public demo flights |
 
 ## 3. Defects found during final QA and fixed
 
@@ -51,6 +52,7 @@ The `test_edge_cases.py` real-log tests use the git-ignored logs in `data/extern
 | 6 | QA harness review | One E2E check ("library keeps at most 4 flights") was hard-coded to pass | replaced by a real assertion; pytest for the cap logic added | `test_flight_library_is_capped_and_keeps_active` |
 | 7 | mobile screenshot review | On phones the sidebar opened **expanded and covered the whole page** (`initial_sidebar_state="expanded"`) | `"auto"`: expanded on desktop, collapsed on phones | E2E check "first load: sidebar collapsed, page content not covered" (390×844, fresh visitor) |
 | 8 | mobile screenshot review | Timeline legend and chart toolbar overlapped the first subplot title on narrow screens | legend below the time axis; top margin for the toolbar | visual check of desktop and mobile screenshots |
+| 9 | online E2E run | "Upload visible in its own session" failed on Streamlit Cloud. Cause: a **test-harness race**, not a data leak: the harness clicked *Parse ULog file* before the 14.7 MB file had reached the remote server, so the button did not exist yet; the missed click and the import timeout were not checked. The cross-session check passed. | the harness waits for the import button (or an error) and reports a missed click or timeout as FAIL; the isolation scenario now uses three sessions and two datasets; the app code was audited (uploads, analyses, CSV cache and reports only in `st.session_state`; the shared cache holds only synthetic demo data, which is copied before modification) | `test_session_isolation.py` (7 tests; three injected leaks — shared flight library, shared analysis cache, in-place change of demo data — each make at least one test fail) |
 
 Earlier development defects (10, fixed before this QA pass) are listed in the git history: mixed-precision ISO timestamps, closed vs. half-open airborne mask, translator keyword clash, sidebar selectbox/AppTest incompatibility, form/session key clash, uploader reset after import, scroll-zoom trap, light-theme logo contrast, Isolation Forest scope wording, launcher port check.
 
@@ -84,7 +86,7 @@ Earlier development defects (10, fixed before this QA pass) are listed in the gi
 ## Known limitations and open items
 
 * **"Blank page" in your Chrome:** not reproduced in clean Chrome profiles, which render fully. The most likely cause was the cold-start skeleton (fixed by the loading notice). A browser extension in your profile (several extensions there modify pages or traffic) cannot be excluded without access to that profile, because Chrome 159 does not allow loading extensions into a test profile.
-* The cold first load is slow (15–25 s) when the project and `.venv` live in OneDrive; moving them to a non-synced folder would help. Load time on the public cloud app was not measured.
-* **Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite against the public URL was **not completed**: it was stopped early, after 190 checks passed and 1 failed (the session-isolation check did not see an uploaded file appear in its own session; cause not investigated). All other results in this report come from the local application.
+* The cold first load is slow (15–25 s) when the project and `.venv` live in OneDrive; moving them to a non-synced folder would help. On the public app, the first Flight Overview render in a fresh browser session took 12.1 s in the run of 16 Dec 2026 (app already awake).
+* In one of three local full runs the second browser of the isolation scenario reported "file input not found" (its upload page had no file input within 30 s); the cross-session check in that run passed. It did not recur in two further full runs, an isolation-only run, or the online run; the harness now records page state for this case.
 * Accessibility was not formally audited (keyboard navigation of sliders works; chart colours pass the colour-vision-deficiency palette check).
 * Analytical limitations: [ANALYTICAL_METHODOLOGY.md#limitations](ANALYTICAL_METHODOLOGY.md#limitations).

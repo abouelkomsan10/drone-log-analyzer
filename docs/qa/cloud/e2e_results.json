@@ -1,0 +1,1394 @@
+[
+ {
+  "area": "startup",
+  "check": "first Flight Overview render in a fresh session",
+  "status": "PASS",
+  "detail": "12.1 s"
+ },
+ {
+  "area": "pages en/dark",
+  "check": "overview: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "overview: all charts drawn (3/1)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "overview: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "upload: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "upload: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "upload: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "telemetry: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "telemetry: all charts drawn (15/5)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "telemetry: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "battery: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "battery: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "battery: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "anomalies: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "anomalies: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "anomalies: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "comparison: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "comparison: all charts drawn (18/6)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "comparison: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "report: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/dark",
+  "check": "report: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "report: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/dark",
+  "check": "theme background is rgb(11, 18, 32)",
+  "status": "PASS",
+  "detail": "rgb(11, 18, 32)"
+ },
+ {
+  "area": "pages en/dark",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "overview: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "overview: all charts drawn (3/1)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "overview: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "upload: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "upload: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "upload: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "telemetry: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "telemetry: all charts drawn (15/5)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "telemetry: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "battery: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "battery: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "battery: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "anomalies: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "anomalies: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "anomalies: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "comparison: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "comparison: all charts drawn (18/6)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "comparison: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "report: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages en/light",
+  "check": "report: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "report: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages en/light",
+  "check": "theme background is rgb(248, 250, 252)",
+  "status": "PASS",
+  "detail": "rgb(248, 250, 252)"
+ },
+ {
+  "area": "pages en/light",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "overview: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "overview: all charts drawn (3/1)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "overview: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "upload: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "upload: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "upload: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "telemetry: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "telemetry: all charts drawn (15/5)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "telemetry: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "battery: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "battery: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "battery: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "anomalies: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "anomalies: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "anomalies: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "comparison: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "comparison: all charts drawn (18/6)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "comparison: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "report: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "report: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "report: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "theme background is rgb(11, 18, 32)",
+  "status": "PASS",
+  "detail": "rgb(11, 18, 32)"
+ },
+ {
+  "area": "pages ru/dark",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "overview: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "overview: all charts drawn (3/1)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "overview: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "upload: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "upload: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "upload: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "telemetry: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "telemetry: all charts drawn (15/5)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "telemetry: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "battery: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "battery: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "battery: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "anomalies: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "anomalies: all charts drawn (6/2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "anomalies: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "comparison: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "comparison: all charts drawn (18/6)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "comparison: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "report: renders title, no exception/dialog",
+  "status": "PASS",
+  "detail": "exceptions=[] dialog="
+ },
+ {
+  "area": "pages ru/light",
+  "check": "report: all charts drawn (0/0)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "report: no untranslated keys",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "pages ru/light",
+  "check": "theme background is rgb(248, 250, 252)",
+  "status": "PASS",
+  "detail": "rgb(248, 250, 252)"
+ },
+ {
+  "area": "pages ru/light",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "language switch",
+  "check": "sidebar selector switches UI to Russian",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "language switch",
+  "check": "Russian persists across pages (anomaly explanations translated)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "language switch",
+  "check": "switch back to English",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "language switch",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "overview: displayed metrics equal analysis core (flight A)",
+  "status": "PASS",
+  "detail": "{}"
+ },
+ {
+  "area": "controls",
+  "check": "overview: expander 'Available and missing signals' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "overview: expander 'Field mapping, unit conversions and preprocessing' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "sidebar: active-flight selector switches to flight B",
+  "status": "PASS",
+  "detail": "energy shown 44.26 Wh"
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: toggle 'show warnings'",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: multiselect adds a signal (voltage → extra panel/stat row)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: time-range slider moves with keyboard",
+  "status": "PASS",
+  "detail": "start=10"
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: CSV export respects selection and time range",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_telemetry_10-360s.csv: 6940 rows, t from 10.00"
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: tab 'Signal & vibration' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: tab 'States & messages' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: tab 'Data quality' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: tab 'Time series' opens",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: sensor radio 'Gyroscope'",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: sensor radio 'Accelerometer'",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: rolling-statistics axis selector",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: rolling statistic radio 'std'",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: Welch segment-length slider changes (512)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: spectrum axes multiselect adds Y",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "telemetry: states tab shows transitions and GPS/temperature charts",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "battery: energy metric equals core",
+  "status": "PASS",
+  "detail": "30.11 Wh"
+ },
+ {
+  "area": "controls",
+  "check": "battery: min voltage equals core",
+  "status": "PASS",
+  "detail": "14.09 V"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: findings listed = detector count (incl. recorded)",
+  "status": "PASS",
+  "detail": "shown 8, core 8"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: evaluation table shown for synthetic flight",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: finding expander shows evidence/suggestion/limitations",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: category filter reduces the list",
+  "status": "PASS",
+  "detail": "8 → 5"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: 'max shown' limits the list",
+  "status": "PASS",
+  "detail": "shown 5"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: CSV export has all findings and explanation columns",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_anomalies.csv"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: settings form apply (vibration factor 5.0) recomputes",
+  "status": "PASS",
+  "detail": "statistical shown 4, core 4"
+ },
+ {
+  "area": "controls",
+  "check": "settings propagate to Overview anomaly count",
+  "status": "PASS",
+  "detail": "9 vs 9"
+ },
+ {
+  "area": "controls",
+  "check": "anomalies: settings reset restores defaults",
+  "status": "PASS",
+  "detail": "3 vs 3"
+ },
+ {
+  "area": "controls",
+  "check": "comparison: table, 4 overlays and 2 bar charts drawn",
+  "status": "PASS",
+  "detail": "plots=18"
+ },
+ {
+  "area": "controls",
+  "check": "comparison: selecting the same flight shows a warning",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "comparison: CSV export (duration diff B−A = 120 s)",
+  "status": "PASS",
+  "detail": "comparison_SYNTHETIC_flight_A_vs_SYNTHETIC_flight_B.csv"
+ },
+ {
+  "area": "controls",
+  "check": "report: download 'Summary metrics (CSV)'",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_metrics.csv"
+ },
+ {
+  "area": "controls",
+  "check": "report: download 'Anomaly findings (CSV)'",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_anomalies.csv"
+ },
+ {
+  "area": "controls",
+  "check": "report: download 'Data quality (CSV)'",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_data_quality.csv"
+ },
+ {
+  "area": "controls",
+  "check": "report: HTML without charts downloads and contains app values + disclaimer",
+  "status": "PASS",
+  "detail": "SYNTHETIC_flight_A_diagnostic_report.html: 26 KB (charts off)"
+ },
+ {
+  "area": "controls",
+  "check": "report: HTML with charts downloads (self-contained plotly.js)",
+  "status": "PASS",
+  "detail": "5.5 MB"
+ },
+ {
+  "area": "controls",
+  "check": "upload: CSV template download is byte-identical",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "upload: synthetic flight A download is byte-identical",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "upload: 'load demo flights' button",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "controls",
+  "check": "upload/library: 'make active' updates sidebar",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_B"
+ },
+ {
+  "area": "controls",
+  "check": "upload/library: 'remove from session' removes the flight, active flight kept",
+  "status": "PASS",
+  "detail": "English|🧪 SYNTHETIC_flight_B"
+ },
+ {
+  "area": "controls",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "overview: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "overview: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "upload: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "upload: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "telemetry: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "telemetry: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "battery: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "battery: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "anomalies: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "anomalies: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "comparison: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "comparison: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "report: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "report: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 1024x768",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "overview: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "overview: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "upload: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "upload: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "telemetry: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "telemetry: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "battery: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "battery: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "anomalies: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "anomalies: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "comparison: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "comparison: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "report: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "report: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 768x1024",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "first load: sidebar collapsed, page content not covered",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "overview: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "overview: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "upload: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "upload: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "telemetry: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "telemetry: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "battery: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "battery: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "anomalies: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "anomalies: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "comparison: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "comparison: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "report: renders without exception",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "report: no horizontal page overflow",
+  "status": "PASS",
+  "detail": "overflow=0px"
+ },
+ {
+  "area": "viewport 390x844",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "privacy",
+  "check": "user 1: own upload 26f5070c imported and active in its session",
+  "status": "PASS",
+  "detail": "📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 2: own upload 60f0a65f imported and active in its session",
+  "status": "PASS",
+  "detail": "📄 60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 1: sees own log 26f5070c, not the other user's 60f0a65f",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B|📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 1: analysis results are those of its own log",
+  "status": "PASS",
+  "detail": "shown ('3.89 min', '41.59 Wh'), expected ('3.89 min', '41.59 Wh')"
+ },
+ {
+  "area": "privacy",
+  "check": "user 2: sees own log 60f0a65f, not the other user's 26f5070c",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B|📄 60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 2: analysis results are those of its own log",
+  "status": "PASS",
+  "detail": "shown ('3.32 min', 'N/A'), expected ('3.32 min', 'N/A')"
+ },
+ {
+  "area": "privacy",
+  "check": "third session sees only the public demo flights (no uploads of users 1/2)",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B"
+ },
+ {
+  "area": "privacy",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "uploads",
+  "check": "synthetic flight A (.csv.gz) upload → mapping → import",
+  "status": "PASS",
+  "detail": "9.5 s "
+ },
+ {
+  "area": "uploads",
+  "check": "synthetic flight B (.csv.gz) upload → mapping → import",
+  "status": "PASS",
+  "detail": "9.0 s "
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c upload → parse",
+  "status": "PASS",
+  "detail": "11.5 s "
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: overview airborne/energy match verified values",
+  "status": "PASS",
+  "detail": "shown ('3.89 min', '41.59 Wh'), expected ('3.89 min', '41.59 Wh')"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: telemetry page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: vibration/spectrum tab renders",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: battery page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: anomalies page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 26f5070c: report page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f upload → parse",
+  "status": "PASS",
+  "detail": "8.7 s "
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: overview airborne/energy match verified values",
+  "status": "PASS",
+  "detail": "shown ('3.32 min', 'N/A'), expected ('3.32 min', 'N/A')"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: telemetry page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: vibration/spectrum tab renders",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: battery page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: anomalies page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 60f0a65f: report page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40 upload → parse",
+  "status": "PASS",
+  "detail": "8.8 s "
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: overview airborne/energy match verified values",
+  "status": "PASS",
+  "detail": "shown ('0.00 min', '0.00 Wh'), expected ('0.00 min', '0.00 Wh')"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: telemetry page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: vibration/spectrum tab renders",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: battery page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: anomalies page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "real log 814f3d40: report page renders",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "area": "uploads",
+  "check": "library keeps at most 4 flights (oldest inactive dropped)",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_B.csv.gz / 📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg / 📄 60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg / 📄 814f3d40-5915-4be4-9e42-78066cb9fb12.ulg"
+ },
+ {
+  "area": "uploads",
+  "check": "comparison of uploaded real flights renders",
+  "status": "PASS",
+  "detail": "plots=18"
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: empty.csv rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nThe file is empty."
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: fake.ulg rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nThe file has a .ulg extension but does not start with the ULog header (magic bytes 'ULog\\x01\\x12\\x35'). It may be corrupted or not a PX4 "
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: binary.csv rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nThe CSV file contains binary data and cannot be read as text."
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: notime.csv → import disabled until a time column is mapped",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: header_only.csv rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nThe CSV needs a header row, at least two columns and two data rows."
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: one_column.csv rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nNo column delimiter (comma, semicolon or tab) found in the CSV header."
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: random.ulg rejected with a clear message",
+  "status": "PASS",
+  "detail": "❌\n\nThe ULog file was read, but none of the supported topics (position, battery, IMU, GPS, state) contain data."
+ },
+ {
+  "area": "uploads",
+  "check": "edge: truncated.ulg (1.5 MB prefix of a real log) handled without crash",
+  "status": "PASS",
+  "detail": "Imported 'truncated.ulg' with 18 recorded signals.\n\n• battery: 2 battery_status "
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: flight.bin blocked by the uploader",
+  "status": "PASS",
+  "detail": "Choose a .ulg, .csv or .csv.gz file (max 50 MB)  flight.bin 1.0KB Error: application/octet-stream files are not allowed. add icon add"
+ },
+ {
+  "area": "uploads",
+  "check": "invalid: big.csv blocked by the uploader",
+  "status": "PASS",
+  "detail": "Choose a .ulg, .csv or .csv.gz file (max 50 MB)  flight.bin 1.0KB Error: application/octet-stream files are not allowed. big.csv 51.0MB Erro"
+ },
+ {
+  "area": "uploads",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "area": "performance",
+  "check": "server memory (working set) after all uploads",
+  "status": "PASS",
+  "detail": "first_overview_render_s=12.1, rss_mb_start=None, import_26f5070c_s=11.5, import_60f0a65f_s=8.7, import_814f3d40_s=8.8, rss_mb_after_uploads=None, rss_mb_end=None"
+ }
+]

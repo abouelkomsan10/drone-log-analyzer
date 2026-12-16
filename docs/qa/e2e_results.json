@@ -3,7 +3,7 @@
   "area": "startup",
   "check": "first Flight Overview render in a fresh session",
   "status": "PASS",
-  "detail": "6.9 s"
+  "detail": "7.4 s"
  },
  {
   "area": "pages en/dark",
@@ -1123,33 +1123,69 @@
  },
  {
   "area": "privacy",
-  "check": "upload visible in its own session",
+  "check": "user 1: own upload 26f5070c imported and active in its session",
   "status": "PASS",
-  "detail": "English|📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg"
+  "detail": "📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg"
  },
  {
   "area": "privacy",
-  "check": "upload NOT visible in a second browser session (only public demo flights)",
+  "check": "user 2: own upload 60f0a65f imported and active in its session",
+  "status": "PASS",
+  "detail": "📄 60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 1: sees own log 26f5070c, not the other user's 60f0a65f",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B|📄 26f5070c-a5ec-44a5-8fce-1c30292b7062.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 1: analysis results are those of its own log",
+  "status": "PASS",
+  "detail": "shown ('3.89 min', '41.59 Wh'), expected ('3.89 min', '41.59 Wh')"
+ },
+ {
+  "area": "privacy",
+  "check": "user 2: sees own log 60f0a65f, not the other user's 26f5070c",
+  "status": "PASS",
+  "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B|📄 60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg"
+ },
+ {
+  "area": "privacy",
+  "check": "user 2: analysis results are those of its own log",
+  "status": "PASS",
+  "detail": "shown ('3.32 min', 'N/A'), expected ('3.32 min', 'N/A')"
+ },
+ {
+  "area": "privacy",
+  "check": "third session sees only the public demo flights (no uploads of users 1/2)",
   "status": "PASS",
   "detail": "🧪 SYNTHETIC_flight_A|🧪 SYNTHETIC_flight_B"
+ },
+ {
+  "area": "privacy",
+  "check": "no browser console errors / uncaught exceptions",
+  "status": "PASS",
+  "detail": ""
  },
  {
   "area": "uploads",
   "check": "synthetic flight A (.csv.gz) upload → mapping → import",
   "status": "PASS",
-  "detail": "8.3 s "
+  "detail": "8.4 s "
  },
  {
   "area": "uploads",
   "check": "synthetic flight B (.csv.gz) upload → mapping → import",
   "status": "PASS",
-  "detail": "8.3 s "
+  "detail": "8.2 s "
  },
  {
   "area": "uploads",
   "check": "real log 26f5070c upload → parse",
   "status": "PASS",
-  "detail": "8.0 s "
+  "detail": "10.5 s "
  },
  {
   "area": "uploads",
@@ -1191,7 +1227,7 @@
   "area": "uploads",
   "check": "real log 60f0a65f upload → parse",
   "status": "PASS",
-  "detail": "8.0 s "
+  "detail": "8.2 s "
  },
  {
   "area": "uploads",
@@ -1233,7 +1269,7 @@
   "area": "uploads",
   "check": "real log 814f3d40 upload → parse",
   "status": "PASS",
-  "detail": "8.5 s "
+  "detail": "8.3 s "
  },
  {
   "area": "uploads",
@@ -1353,6 +1389,6 @@
   "area": "performance",
   "check": "server memory (working set) after all uploads",
   "status": "PASS",
-  "detail": "first_overview_render_s=6.9, rss_mb_start=299.5, import_26f5070c_s=8.0, import_60f0a65f_s=8.0, import_814f3d40_s=8.5, rss_mb_after_uploads=368.7, rss_mb_end=332.8"
+  "detail": "first_overview_render_s=7.4, rss_mb_start=None, import_26f5070c_s=10.5, import_60f0a65f_s=8.2, import_814f3d40_s=8.3, rss_mb_after_uploads=None, rss_mb_end=None"
  }
 ]

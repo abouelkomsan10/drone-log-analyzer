@@ -24,8 +24,8 @@ Status as of 2026-12-15 (after the final QA pass). ✔ = done and verified, ◐ 
 ## Phase 4: evaluation and testing
 * ✔ Real-world evaluation: 3 public PX4 logs, independent verification (all comparisons agree)
 * ✔ Synthetic evaluation: precision/recall/F1 (generated tables)
-* ✔ 121 automated tests passing (incl. page rendering in EN/RU, edge cases, security regressions)
-* ✔ Real-browser E2E suite: 226 checks passed (pages, controls, languages, themes, viewports, uploads, downloads, session isolation)
+* ✔ 128 automated tests passing (incl. page rendering in EN/RU, edge cases, security regressions)
+* ✔ Real-browser E2E suite: 232 checks passed (pages, controls, languages, themes, viewports, uploads, downloads, session isolation)
 * ✔ Independent verification of calculations: real logs 30/30, synthetic 22/22
 * ✔ 15 screenshots captured from the final application
 * ✔ Russian translation (404 keys, parity tested)
@@ -34,8 +34,8 @@ Status as of 2026-12-15 (after the final QA pass). ✔ = done and verified, ◐ 
 ## Phase 5: delivery
 * ✔ Documentation (README ×2, 10 docs, generated result tables)
 * ✔ Windows launcher, executed for: fresh start, reuse, foreign-port refusal
-* ✔ GitHub Actions CI: green on Ubuntu (117 passed, 4 skipped)
-* ✔ Streamlit Community Cloud: deployed at https://dronelog-analytics.streamlit.app/ (full online test suite not completed)
+* ✔ GitHub Actions CI: green on Ubuntu (124 passed, 4 skipped)
+* ✔ Streamlit Community Cloud: deployed at https://dronelog-analytics.streamlit.app/ (full online suite: 232/232 checks passed)
 * ✔ GitHub release v1.0.0 published
 * ✔ Public GitHub repository and Live Demo link in both READMEs
 

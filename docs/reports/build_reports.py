@@ -159,18 +159,18 @@ EN = {
 
 <h2>8. Verified automated test results</h2>
 {table(["Check", "Result"], [
-    ["pytest (Windows 11, Python 3.12.10, 15 Dec 2026)", "<b>121 passed</b>, 0 failed"],
-    ["GitHub Actions CI (Ubuntu, Python 3.12, 15 Dec 2026)", "<b>117 passed</b>, 4 skipped (tests that need the real logs, which are not in the repository)"],
-    ["Real-browser suite, headless Chrome (pages, controls, EN/RU, themes, 4 screen sizes, uploads, downloads, session isolation)", "<b>226 / 226 checks passed</b> (local app, localhost:8502)"],
-    ["Same suite against the public URL (16 Dec 2026)", "<b>Not completed</b>: stopped early; 190 checks passed, 1 failed (session isolation; cause not investigated)"],
+    ["pytest (Windows 11, Python 3.12.10, 16 Dec 2026)", "<b>128 passed</b>, 0 failed"],
+    ["GitHub Actions CI (Ubuntu, Python 3.12, 16 Dec 2026)", "<b>124 passed</b>, 4 skipped (tests that need the real logs, which are not in the repository)"],
+    ["Real-browser suite, headless Chrome (pages, controls, EN/RU, themes, 4 screen sizes, uploads, downloads, session isolation)", "<b>232 / 232 checks passed</b> (local app, localhost:8502)"],
+    ["Same suite against the public URL (16 Dec 2026)", "<b>232 / 232 checks passed</b>, including three independent browser sessions with different uploaded logs"],
     ["Independent re-implementation, real logs", "30 / 30 comparisons agree; airborne time = autopilot take-off/landing messages ± 5 ms"],
     ["Independent re-implementation, synthetic flights", "22 / 22 values agree (incl. FFT peak 37.00 Hz vs. Welch 37.01 Hz)"]])}
-<p>Final quality assurance found and fixed 8 defects (e.g. a crash on a corrupted log, a content-injection risk in displayed file text, the phone layout); each now has a regression check.</p>
+<p>Final quality assurance found and fixed 8 defects (e.g. a crash on a corrupted log, a content-injection risk in displayed file text, the phone layout); each now has a regression check. The first online run exposed a timing error in the test harness itself (a click sent before the uploaded file had reached the server); it was fixed, and seven session-isolation tests were added.</p>
 
 <h2>9. Repository and public application</h2>
 <p><b>GitHub:</b> <a href="{REPO}">{REPO}</a> (public, release v1.0.0).<br>
 <b>Public application:</b> <a href="{APP}">{APP}</a> (Streamlit Community Cloud).<br>
-On 16 Dec 2026 the URL was opened from a fresh, signed-out browser profile: it loads without sign-in, and the app's identity file matches this project. The full real-browser test suite against the public URL has <b>not been completed</b> (see §8). All other results in this report were obtained on the local application.</p>
+On 16 Dec 2026 the URL was opened from a fresh, signed-out browser profile: it loads without sign-in, and the app's identity file matches this project. The full real-browser test suite was then run against the public URL: 232 of 232 checks passed (see §8).</p>
 
 <h2>10. Screenshots (captured from the running application)</h2>
 {fig("fig1_overview_real.png", "Figure 1. Flight Overview of real PX4 flight R3: 3.89 min airborne, 41.59 Wh, timeline with airborne band.")}
@@ -191,12 +191,12 @@ On 16 Dec 2026 the URL was opened from a fresh, signed-out browser profile: it l
 <li>Vibration baselines are relative to the same flight; spectra cannot show content above the logged Nyquist frequency (≈ 100 Hz for 200 Hz logging).</li>
 <li>Energy is a lower bound when data gaps exist; battery % is the autopilot's estimate; battery health is not assessed.</li>
 <li>The first page load after a server start can take 15–25 s on this computer (libraries loaded from a OneDrive-synchronised folder); a loading notice is shown.</li>
-<li>No formal accessibility audit; the full test suite has not been completed on the public deployment.</li>
+<li>No formal accessibility audit.</li>
 </ul>
 
 <h2>12. Transparent explanation of AI-assisted development</h2>
 <p>This project was developed with substantial help from an AI coding assistant (<b>Claude, by Anthropic</b>, used through Claude Code). The project owner wrote the specification (objectives, required features, scientific and privacy constraints, technology choices), set the rules (e.g. no invented results, no publication without approval), made decisions at each milestone and approved publication. <b>The AI assistant wrote most of the source code, tests, documentation and this report</b> under that direction, and also ran the tests, browser checks and verifications.</p>
-<p>Reliability was not taken on trust: results were checked by 121 automated tests, 226 real-browser checks, and independent re-implementations on real and synthetic data; defects found along the way are documented in the test report. The owner's responsibility is to understand and be able to explain every part of the system; the questions in §13 are intended for that preparation. Applicants should follow each university's rules on disclosing AI assistance.</p>
+<p>Reliability was not taken on trust: results were checked by 128 automated tests, 232 real-browser checks, and independent re-implementations on real and synthetic data; defects found along the way are documented in the test report. The owner's responsibility is to understand and be able to explain every part of the system; the questions in §13 are intended for that preparation. Applicants should follow each university's rules on disclosing AI assistance.</p>
 
 <h2 class="pb">13. Twenty admission-interview questions with beginner-friendly answers</h2>
 <div class="qa">
@@ -216,7 +216,7 @@ On 16 Dec 2026 the URL was opened from a fresh, signed-out browser profile: it l
 <p><b>14. How did you check the calculations?</b> A second, independent program recomputed the key values from the raw files: all 30 real-log and 22 synthetic comparisons agreed.</p>
 <p><b>15. What is a frequency spectrum used for?</b> It shows which vibration frequencies are strongest, which can point to propellers or motors. It cannot prove that a part has failed.</p>
 <p><b>16. What is the Nyquist limit?</b> A signal sampled at f Hz can only show frequencies up to f/2; faster vibrations are invisible or appear at wrong frequencies.</p>
-<p><b>17. How did you test the software?</b> 121 automated tests, 226 automated checks in a real browser, tests with corrupted files, and continuous integration on Linux.</p>
+<p><b>17. How did you test the software?</b> 128 automated tests, 232 automated checks in a real browser (locally and on the public deployment), tests with corrupted files, and continuous integration on Linux.</p>
 <p><b>18. How do you protect privacy?</b> GPS coordinates and device IDs are never imported, uploads stay in memory for one session only, and text from files is escaped before display.</p>
 <p><b>19. What was the hardest problem?</b> Making results trustworthy: handling irregular sampling and gaps correctly and proving the numbers with independent checks, not just producing charts.</p>
 <p><b>20. What would you improve next?</b> Collect real flights with documented faults to measure real accuracy, and support more autopilot formats and higher-rate sensor data.</p>
@@ -283,18 +283,18 @@ RU = {
 
 <h2>8. Подтверждённые результаты автоматического тестирования</h2>
 {table(["Проверка", "Результат"], [
-    ["pytest (Windows 11, Python 3.12.10, 15.12.2026)", "<b>121 пройден</b>, 0 ошибок"],
-    ["CI на GitHub Actions (Ubuntu, Python 3.12, 15.12.2026)", "<b>117 пройдено</b>, 4 пропущено (тесты на реальных журналах, которых нет в репозитории)"],
-    ["Проверка в реальном браузере, Chrome (страницы, элементы управления, EN/RU, темы, 4 размера экрана, загрузки, выгрузки, изоляция сеансов)", "<b>226 / 226 проверок пройдено</b> (локальное приложение, localhost:8502)"],
-    ["Тот же набор для публичного адреса (16.12.2026)", "<b>Не завершён</b>: остановлен досрочно; 190 проверок пройдено, 1 не пройдена (изоляция сеансов; причина не исследовалась)"],
+    ["pytest (Windows 11, Python 3.12.10, 16.12.2026)", "<b>128 пройдено</b>, 0 ошибок"],
+    ["CI на GitHub Actions (Ubuntu, Python 3.12, 16.12.2026)", "<b>124 пройдено</b>, 4 пропущено (тесты на реальных журналах, которых нет в репозитории)"],
+    ["Проверка в реальном браузере, Chrome (страницы, элементы управления, EN/RU, темы, 4 размера экрана, загрузки, выгрузки, изоляция сеансов)", "<b>232 / 232 проверки пройдено</b> (локальное приложение, localhost:8502)"],
+    ["Тот же набор для публичного адреса (16.12.2026)", "<b>232 / 232 проверки пройдено</b>, включая три независимых сеанса браузера с разными загруженными журналами"],
     ["Независимая реализация, реальные журналы", "30 / 30 сравнений совпали; время в воздухе = сообщения автопилота о взлёте/посадке ± 5 мс"],
     ["Независимая реализация, синтетические полёты", "22 / 22 значения совпали (включая пик БПФ 37,00 Гц и Уэлча 37,01 Гц)"]])}
-<p>Итоговая проверка качества выявила и устранила 8 дефектов (например, сбой на повреждённом журнале, риск внедрения содержимого в отображаемый текст файла, макет для телефона); для каждого есть регрессионная проверка.</p>
+<p>Итоговая проверка качества выявила и устранила 8 дефектов (например, сбой на повреждённом журнале, риск внедрения содержимого в отображаемый текст файла, макет для телефона); для каждого есть регрессионная проверка. Первый прогон на публичном адресе выявил ошибку синхронизации в самом наборе проверок (нажатие отправлялось до того, как загруженный файл дошёл до сервера); она исправлена, добавлено семь тестов изоляции сеансов.</p>
 
 <h2>9. Репозиторий и публичное приложение</h2>
 <p><b>GitHub:</b> <a href="{REPO}">{REPO}</a> (публичный, выпуск v1.0.0).<br>
 <b>Публичное приложение:</b> <a href="{APP}">{APP}</a> (Streamlit Community Cloud).<br>
-16.12.2026 адрес открыт в новом профиле браузера без входа в аккаунт: приложение загружается без авторизации, его идентификационный файл совпадает с этим проектом. Полный набор браузерных проверок для публичного адреса <b>не завершён</b> (см. §8). Остальные результаты в отчёте получены на локальном приложении.</p>
+16.12.2026 адрес открыт в новом профиле браузера без входа в аккаунт: приложение загружается без авторизации, его идентификационный файл совпадает с этим проектом. Затем полный набор браузерных проверок выполнен для публичного адреса: пройдено 232 из 232 (см. §8).</p>
 
 <h2>10. Снимки экрана (получены из работающего приложения)</h2>
 {fig("fig1_overview_real.png", "Рис. 1. Обзор реального полёта PX4 R3: 3,89 мин в воздухе, 41,59 Вт·ч, шкала времени с полосой полёта.")}
@@ -315,12 +315,12 @@ RU = {
 <li>База вибрации относится к тому же полёту; спектр не показывает частоты выше предела Найквиста записи (≈ 100 Гц при записи 200 Гц).</li>
 <li>При пропусках энергия является нижней оценкой; процент заряда — оценка автопилота; состояние батареи не оценивается.</li>
 <li>Первое открытие после запуска сервера на этом компьютере может занимать 15–25 с (библиотеки загружаются из папки, синхронизируемой OneDrive); показывается сообщение о загрузке.</li>
-<li>Формальный аудит доступности не проводился; полный набор проверок на публичном размещении не завершён.</li>
+<li>Формальный аудит доступности не проводился.</li>
 </ul>
 
 <h2>12. Прозрачное описание разработки с помощью ИИ</h2>
 <p>Проект разработан со значительной помощью ИИ-ассистента для программирования (<b>Claude, Anthropic</b>, через Claude Code). Владелец проекта написал техническое задание (цели, требуемые функции, научные ограничения и требования к конфиденциальности, выбор технологий), установил правила (например, не выдумывать результаты, не публиковать без согласия), принимал решения на этапах работы и одобрил публикацию. <b>ИИ-ассистент написал большую часть исходного кода, тестов, документации и этого отчёта</b> по этим указаниям, а также запускал тесты, проверки в браузере и сверки.</p>
-<p>Надёжность не принималась на веру: результаты проверены 121 автотестом, 226 проверками в реальном браузере и независимыми реализациями на реальных и синтетических данных; найденные дефекты описаны в отчёте о тестировании. Ответственность владельца — понимать и уметь объяснить каждую часть системы; вопросы в §13 предназначены для такой подготовки. Следует соблюдать правила каждого университета о раскрытии помощи ИИ.</p>
+<p>Надёжность не принималась на веру: результаты проверены 128 автотестами, 232 проверками в реальном браузере и независимыми реализациями на реальных и синтетических данных; найденные дефекты описаны в отчёте о тестировании. Ответственность владельца — понимать и уметь объяснить каждую часть системы; вопросы в §13 предназначены для такой подготовки. Следует соблюдать правила каждого университета о раскрытии помощи ИИ.</p>
 
 <h2 class="pb">13. Двадцать вопросов для собеседования при поступлении — с простыми ответами</h2>
 <div class="qa">
@@ -340,7 +340,7 @@ RU = {
 <p><b>14. Как вы проверяли расчёты?</b> Вторая, независимая программа пересчитала ключевые значения из исходных файлов: все 30 сравнений на реальных и 22 на синтетических данных совпали.</p>
 <p><b>15. Зачем нужен частотный спектр?</b> Он показывает, какие частоты вибрации сильнее всего, что может указать на винты или моторы. Доказать отказ детали он не может.</p>
 <p><b>16. Что такое предел Найквиста?</b> Сигнал, записанный с частотой f Гц, показывает частоты только до f/2; более быстрые колебания не видны или проявляются на неверных частотах.</p>
-<p><b>17. Как вы тестировали программу?</b> 121 автотест, 226 автоматических проверок в реальном браузере, тесты с повреждёнными файлами и непрерывная интеграция на Linux.</p>
+<p><b>17. Как вы тестировали программу?</b> 128 автотестов, 232 автоматические проверки в реальном браузере (локально и на публичном размещении), тесты с повреждёнными файлами и непрерывная интеграция на Linux.</p>
 <p><b>18. Как защищена конфиденциальность?</b> Координаты GPS и идентификаторы устройств не импортируются, загрузки хранятся в памяти только одного сеанса, а текст из файлов экранируется перед показом.</p>
 <p><b>19. Что было самым сложным?</b> Сделать результаты достойными доверия: правильно обработать нерегулярную запись и пропуски и подтвердить числа независимыми проверками, а не просто построить графики.</p>
 <p><b>20. Что бы вы улучшили дальше?</b> Собрал бы реальные полёты с документированными отказами, чтобы измерить реальную точность, и добавил бы поддержку других автопилотов и датчиков с большей частотой.</p>

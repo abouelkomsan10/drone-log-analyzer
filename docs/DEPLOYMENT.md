@@ -36,7 +36,7 @@ The app is deployed by the owner from repository `abouelkomsan10/drone-log-analy
 1. Create the GitHub repository `abouelkomsan10/drone-log-analyzer` and push `main` (see below).
 2. On https://share.streamlit.io: *Create app* → repository `abouelkomsan10/drone-log-analyzer`, branch `main`, file `app.py`, custom subdomain `dronelog-analytics` (`drone-log-analyzer` belongs to an unrelated app), *Advanced settings* → Python 3.12.
 3. After it starts, verify it from a **signed-out** browser. The automated suite uses a fresh browser profile (= signed out) and can target the public URL:
-   `python scripts/e2e_browser_qa.py --base https://<your-subdomain>.streamlit.app/~/+ --out docs/qa_cloud` (the `/~/+` path serves the app itself without Streamlit's outer frame)
+   `python scripts/e2e_browser_qa.py --base https://<your-subdomain>.streamlit.app/~/+ --out docs/qa/cloud` (the `/~/+` path serves the app itself without Streamlit's outer frame)
    (it exercises every page, control, language, theme, viewport, uploads and downloads).
 4. Add the *Live demo* link to both README files (done).
 
@@ -58,10 +58,10 @@ gh repo create abouelkomsan10/drone-log-analyzer --public --source . --remote or
 gh release create v1.0.0 --title "DroneLog Analyzer v1.0.0" --notes-file docs/RELEASE_NOTES.md
 ```
 
-**Status 2026-12-16:** GitHub is published (repository, release v1.0.0, CI green on Ubuntu: 117 passed, 4 skipped because the real logs are not in the repository). The app is public at **https://dronelog-analytics.streamlit.app/**. Note: `drone-log-analyzer.streamlit.app` (with hyphens) is an *unrelated* app and must not be cited.
+**Status 2026-12-16:** GitHub is published (repository, release v1.0.0, CI green on Ubuntu: 124 passed, 4 skipped because the real logs are not in the repository). The app is public at **https://dronelog-analytics.streamlit.app/**. Note: `drone-log-analyzer.streamlit.app` (with hyphens) is an *unrelated* app and must not be cited.
 
-**Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite against the public URL was **not completed**: it was stopped early, after 190 checks passed and 1 failed (the session-isolation check did not see an uploaded file appear in its own session; cause not investigated). All other test results in [TEST_REPORT.md](TEST_REPORT.md) come from the local application. To run the full online suite later:
+**Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite was then run against the public URL: **232 of 232 checks passed** (same checks as locally, including three independent browser sessions with different uploaded logs). Results: [qa/cloud/e2e_results.md](qa/cloud/e2e_results.md). The deployed revision can be checked at `/~/+/app/static/version.txt`. To repeat the online suite:
 
 ```powershell
-python scripts/e2e_browser_qa.py --base https://dronelog-analytics.streamlit.app/~/+ --out docs/qa_cloud
+python scripts/e2e_browser_qa.py --base https://dronelog-analytics.streamlit.app/~/+ --out docs/qa/cloud
 ```

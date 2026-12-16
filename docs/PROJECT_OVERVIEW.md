@@ -23,7 +23,7 @@
 * `core/` analysis package (≈ 2 900 lines) with no UI dependency.
 * Synthetic data generator with ground-truth labels, and an evaluation script.
 * Real-world evaluation on three public PX4 logs with independent verification.
-* 121 automated tests, including rendering tests for all pages in both languages, plus an automated real-browser QA suite (226 checks).
+* 128 automated tests, including rendering tests for all pages in both languages, plus an automated real-browser QA suite (232 checks).
 * Windows launcher, CI workflow, Streamlit Community Cloud preparation.
 
 ## Technology
