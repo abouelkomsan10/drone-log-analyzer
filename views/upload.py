@@ -149,7 +149,8 @@ with tab_lib:
                      t("upload.col_active"): "✔" if fid == st.session_state.active else ""})
     if rows:
         show_df(pd.DataFrame(rows))
-        sel = st.selectbox(t("upload.select_flight"), list(flights), format_func=flight_label)
+        labels = {fid: flight_label(fid) for fid in flights}  # resolved now, not in the widget callback
+        sel = st.selectbox(t("upload.select_flight"), list(flights), format_func=labels.__getitem__)
         b1, b2 = st.columns(2)
         if b1.button(t("upload.make_active"), icon=":material/check_circle:"):
             st.session_state.active = sel

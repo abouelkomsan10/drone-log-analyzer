@@ -123,6 +123,57 @@ async def select_option(b: Browser, label: str, option: str) -> bool:
     return bool(ok)
 
 
+def import_button(label: str) -> str:
+    return f"({by_text('[data-testid=stButton]', label)})?.querySelector('button')"
+
+
+async def wait_import_ready(b: Browser, label: str, timeout: float = 180.0) -> str:
+    """After a file is picked, wait until the server shows its import button or an error.
+
+    The button exists only once the file has reached the server. Locally that is instant;
+    on a remote host a 15 MB log takes seconds, and a click sent earlier silently does nothing
+    (this was the cause of the 'upload visible in its own session' FAIL on Streamlit Cloud).
+    Returns 'button', 'error' or 'timeout'.
+    """
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        st = await page_state(b)
+        if "❌" in st["text"]:
+            return "error"
+        if await b.js(f"(() => {{ const e = {import_button(label)}; return !!e && !e.disabled; }})()"):
+            return "button"
+        await b.pump(0.5)
+    return "timeout"
+
+
+async def upload_and_click_import(b: Browser, path: Path, label: str, timeout: float = 180.0) -> tuple[bool, str]:
+    """Pick a file, wait for its import button, press it. A missed step is reported, never skipped."""
+    if not await b.upload([path]):
+        return False, "file input not found"
+    ready = await wait_import_ready(b, label, timeout)
+    if ready == "error":
+        st = await page_state(b)
+        return False, st["text"][st["text"].find("❌"):][:200]
+    if ready == "timeout":
+        return False, f"import button did not appear within {timeout:.0f} s"
+    if not await b.click(import_button(label)):
+        return False, "import button could not be clicked"
+    return True, ""
+
+
+async def active_flight_options(b: Browser, t: Translator) -> tuple[str, str]:
+    """(selected value, all options) of the sidebar 'Active flight' selectbox."""
+    box = "document.querySelector('[data-testid=stSidebar] input[role=combobox][aria-label=\"" + \
+        t("sidebar.active_flight") + "\"]')"
+    selected = await b.js(f"({box})?.value || ''")
+    await b.click(box, wait=False)
+    await b.pump(0.8)
+    options = await b.js("[...document.querySelectorAll('[role=option]')].map(o => o.innerText).join('|')")
+    await b.key("Escape", vk=27)
+    await b.pump(0.3)
+    return selected, options
+
+
 async def tab(b: Browser, text: str) -> bool:
     return await b.click(by_text("[data-testid=stTab]", text))
 
@@ -463,13 +514,10 @@ async def scenario_uploads(qa: QA, b: Browser, real_dir: Path, work: Path, shots
 
     async def upload_and_import(path: Path, kind: str) -> tuple[bool, str, float]:
         t0 = time.time()
-        if not await b.upload([path]):
-            return False, "file input not found", 0.0
-        st = await page_state(b)
-        if "❌" in st["text"]:
-            return False, st["text"][st["text"].find("❌"):][:200], 0.0
         btn = t("upload.import_ulog") if kind == "ulog" else t("upload.import_csv")
-        await b.click(f"({by_text('[data-testid=stButton]', btn)})?.querySelector('button')")
+        clicked, why = await upload_and_click_import(b, path, btn)
+        if not clicked:
+            return False, why, time.time() - t0
         ok = await wait_content(b, t("upload.imported", name=path.name, n="").split(" with")[0][:30], 180)
         st = await page_state(b)
         return ok and "Imported" in st["text"], st["text"][:0], time.time() - t0
@@ -545,13 +593,14 @@ async def scenario_uploads(qa: QA, b: Browser, real_dir: Path, work: Path, shots
         await nav(b, "upload")
         await wait_content(b, t("upload.title"))
         await b.upload([p])
-        st = await page_state(b)
         if name in ("fake.ulg", "random.ulg", "truncated.ulg"):
-            if "❌" not in st["text"]:
-                await b.click(f"({by_text('[data-testid=stButton]', t('upload.import_ulog'))})?.querySelector('button')")
+            if await wait_import_ready(b, t("upload.import_ulog"), 120) == "button":
+                await b.click(import_button(t("upload.import_ulog")))
                 await b.pump(1.0)
                 await b.wait_idle(timeout=120)
-                st = await page_state(b)
+        elif name != "notime.csv":
+            await wait_import_ready(b, t("upload.import_csv"), 60)  # rejected files show ❌ instead
+        st = await page_state(b)
         if name == "notime.csv":
             ok = t("upload.need_time") in st["text"] and not st["exceptions"]
             qa.check(area, f"invalid: {name} → import disabled until a time column is mapped", ok)
@@ -587,28 +636,69 @@ async def scenario_uploads(qa: QA, b: Browser, real_dir: Path, work: Path, shots
 
 
 async def scenario_isolation(qa: QA, b: Browser, real_dir: Path, port: int) -> None:
-    """An upload in one browser session must not be visible in another session (no cross-session cache)."""
+    """Independent browser sessions with different uploads never see each other's flights or results.
+
+    user 1 (this browser) and user 2 (a second Chrome with its own temporary profile) upload two
+    different real logs; an observer session opened afterwards must see only the public demo flights.
+    """
     t = Translator("en")
     area = "privacy"
-    log = next(iter(sorted(real_dir.glob("*.ulg"))), None)
-    if log is None:
-        qa.check(area, "session isolation (needs a real log)", False, "no .ulg in data/external")
+    logs = sorted(real_dir.glob("*.ulg"))[:2]
+    if len(logs) < 2:
+        qa.check(area, "session isolation (needs two real logs)", False, f"{len(logs)} .ulg in {real_dir}")
         return
-    await b.goto(f"{BASE}/upload?lang=en")
-    await wait_content(b, t("upload.title"))
-    await b.upload([log])
-    await b.click(f"({by_text('[data-testid=stButton]', t('upload.import_ulog'))})?.querySelector('button')")
-    await wait_content(b, "Imported", 180)
-    mine = await b.js("[...document.querySelectorAll('[data-testid=stSidebar] input')].map(i => i.value).join('|')")
-    async with Browser(port=port + 1) as other:
-        await other.goto(f"{BASE}/?lang=en")
-        await wait_content(other, t("overview.title"))
-        await other.click("document.querySelector('[data-testid=stSidebar] input[role=combobox][aria-label=\"" + t("sidebar.active_flight") + "\"]')", wait=False)
-        await other.pump(0.8)
-        options = await other.js("[...document.querySelectorAll('[role=option]')].map(o => o.innerText).join('|')")
-    qa.check(area, "upload visible in its own session", log.name[:20] in mine, mine[:120])
-    qa.check(area, "upload NOT visible in a second browser session (only public demo flights)",
-             log.stem[:8] not in options and "SYNTHETIC_flight_A" in options, options[:160])
+    verified = {r["log_id"]: r["app"] for r in json.loads((ROOT / "docs/real_world_verification.json").read_text("utf-8"))}
+
+    def expected(log: Path) -> tuple[str, str]:
+        e = verified.get(log.stem, {})
+        air = f"{e['airborne_s'] / 60:,.2f} min" if e.get("airborne_s") is not None else "N/A"
+        wh = f"{e['energy_wh']:,.2f} Wh" if e.get("energy_wh") is not None else "N/A"
+        return air, wh
+
+    async def user_upload(br: Browser, who: str, log: Path) -> bool:
+        await br.goto(f"{BASE}/upload?lang=en")
+        loaded = await wait_content(br, t("upload.title"), 120)
+        clicked, why = await upload_and_click_import(br, log, t("upload.import_ulog"))
+        if not clicked:
+            why += (f" (page loaded={loaded}, url={await br.js('location.href')},"
+                    f" file inputs={await br.js('document.querySelectorAll(`input[type=file]`).length')})")
+        done = clicked and await wait_content(br, "Imported", 180)
+        selected, _ = await active_flight_options(br, t)
+        return qa.check(area, f"{who}: own upload {log.stem[:8]} imported and active in its session",
+                        bool(done) and log.stem[:8] in selected, why or selected[:120])
+
+    async def user_checks(br: Browser, who: str, mine: Path, other: Path) -> None:
+        selected, options = await active_flight_options(br, t)
+        qa.check(area, f"{who}: sees own log {mine.stem[:8]}, not the other user's {other.stem[:8]}",
+                 mine.stem[:8] in selected and mine.stem[:8] in options and other.stem[:8] not in options,
+                 options[:200])
+        await nav(br, "overview")
+        await wait_content(br, t("overview.title"))
+        m = await metrics(br)
+        got = (m.get(t("metric.airborne_duration")), m.get(t("metric.energy")))
+        qa.check(area, f"{who}: analysis results are those of its own log", got == expected(mine),
+                 f"shown {got}, expected {expected(mine)}")
+
+    log1, log2 = logs
+    ok1 = await user_upload(b, "user 1", log1)
+    async with Browser(port=port + 1) as user2:
+        ok2 = await user_upload(user2, "user 2", log2)
+        if ok1 and ok2:
+            await user_checks(b, "user 1", log1, log2)
+            await user_checks(user2, "user 2", log2, log1)
+        async with Browser(port=port + 2) as observer:
+            await observer.goto(f"{BASE}/?lang=en")
+            await wait_content(observer, t("overview.title"), 120)
+            selected, options = await active_flight_options(observer, t)
+            await nav(observer, "upload")
+            await wait_content(observer, t("upload.title"))
+            await tab(observer, t("upload.tab_library"))
+            lib = (await page_state(observer))["text"]
+        qa.check(area, "third session sees only the public demo flights (no uploads of users 1/2)",
+                 "SYNTHETIC_flight_A" in options and "SYNTHETIC_flight_B" in options
+                 and not any(x.stem[:8] in options + selected + lib for x in logs),
+                 options[:160])
+    await errors(qa, b, area)
 
 
 async def scenario_language_switch(qa: QA, b: Browser) -> None:

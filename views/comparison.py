@@ -22,8 +22,9 @@ if len(flights) < 2:
 
 ids = list(flights)
 c1, c2 = st.columns(2)
-fa = c1.selectbox(t("cmp.flight_a"), ids, index=0, format_func=flight_label)
-fb = c2.selectbox(t("cmp.flight_b"), ids, index=1, format_func=flight_label)
+labels = {i: flight_label(i) for i in ids}  # resolved now, not in the widget callback
+fa = c1.selectbox(t("cmp.flight_a"), ids, index=0, format_func=labels.__getitem__)
+fb = c2.selectbox(t("cmp.flight_b"), ids, index=1, format_func=labels.__getitem__)
 if fa == fb:
     st.warning(t("cmp.same"))
     st.stop()
