@@ -1,0 +1,1 @@
+DroneLog Analyzer 1.0.1 (session-isolation regression tests)
