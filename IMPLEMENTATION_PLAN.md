@@ -34,10 +34,10 @@ Status as of 2026-12-15 (after the final QA pass). ✔ = done and verified, ◐ 
 ## Phase 5: delivery
 * ✔ Documentation (README ×2, 10 docs, generated result tables)
 * ✔ Windows launcher, executed for: fresh start, reuse, foreign-port refusal
-* ◐ GitHub Actions CI: workflow written, not run (repository not pushed)
-* ◐ Streamlit Community Cloud: prepared (Linux wheels verified), not deployed (awaiting approval and owner sign-in)
-* ◐ GitHub release v1.0.0: notes written (docs/RELEASE_NOTES.md), not published
-* ✗ Public GitHub repository and Live Demo link (require owner approval)
+* ✔ GitHub Actions CI: green on Ubuntu (117 passed, 4 skipped)
+* ✔ Streamlit Community Cloud: deployed at https://dronelog-analytics.streamlit.app/ (full online test suite not completed)
+* ✔ GitHub release v1.0.0 published
+* ✔ Public GitHub repository and Live Demo link in both READMEs
 
 ## Possible future work (not started)
 * Labelled real-world dataset for real precision/recall

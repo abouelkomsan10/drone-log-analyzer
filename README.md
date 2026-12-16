@@ -3,6 +3,8 @@
 **Understand your flight. Investigate anomalies.**
 *Система анализа полётных данных и диагностики беспилотных летательных аппаратов* — [Русская версия](README.ru.md)
 
+**Live demo:** [https://dronelog-analytics.streamlit.app/](https://dronelog-analytics.streamlit.app/) (Streamlit Community Cloud)
+
 DroneLog Analyzer is a post-flight analysis tool for civilian drone telemetry. It reads **PX4 ULog** files and **CSV** telemetry, then computes flight metrics, battery energy, vibration statistics and spectra, and flags intervals worth investigating with **explainable rule-based checks** and an **Isolation Forest** model. It produces a downloadable **HTML diagnostic report** and CSV exports.
 
 > ⚠️ This is an experimental post-flight analysis tool for educational and engineering investigation. It is not a certified aviation safety or maintenance decision system.
@@ -29,6 +31,7 @@ Also included: English/Russian UI, light/dark themes, a Windows launcher, 121 au
 * **Synthetic ground truth** (9 labelled anomalies in 2 flights): rules found 9/9 events. Isolation Forest found 3/9 events with higher window precision (0.86–0.89). See [docs/synthetic_evaluation.md](docs/synthetic_evaluation.md). These synthetic scores show that the detectors work as designed. They are **not** a real-world accuracy claim.
 * **Synthetic verification:** an independent NumPy implementation agrees on 22/22 values. See [docs/synthetic_verification.md](docs/synthetic_verification.md).
 * **Tests:** 121 automated tests passed (`pytest`), and 226 real-browser checks passed in headless Google Chrome, covering every page and control, EN/RU, light/dark, mobile/tablet viewports, real and invalid uploads, and downloads (Windows 11, Python 3.12.10). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+* **Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite against the public URL was **not completed**: it was stopped early, after 190 checks passed and 1 failed (the session-isolation check did not see an uploaded file appear in its own session; cause not investigated). All other test results come from the local application.
 
 ## Screenshots
 

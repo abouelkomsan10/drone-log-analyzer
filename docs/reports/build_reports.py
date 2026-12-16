@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from cdp_browser import Browser  # noqa: E402
 
 REPO = "https://github.com/abouelkomsan10/drone-log-analyzer"
+APP = "https://dronelog-analytics.streamlit.app/"
 
 CSS = """
 @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
@@ -160,14 +161,16 @@ EN = {
 {table(["Check", "Result"], [
     ["pytest (Windows 11, Python 3.12.10, 15 Dec 2026)", "<b>121 passed</b>, 0 failed"],
     ["GitHub Actions CI (Ubuntu, Python 3.12, 15 Dec 2026)", "<b>117 passed</b>, 4 skipped (tests that need the real logs, which are not in the repository)"],
-    ["Real-browser suite, headless Chrome (pages, controls, EN/RU, themes, 4 screen sizes, uploads, downloads, session isolation)", "<b>226 / 226 checks passed</b>"],
+    ["Real-browser suite, headless Chrome (pages, controls, EN/RU, themes, 4 screen sizes, uploads, downloads, session isolation)", "<b>226 / 226 checks passed</b> (local app, localhost:8502)"],
+    ["Same suite against the public URL (16 Dec 2026)", "<b>Not completed</b>: stopped early; 190 checks passed, 1 failed (session isolation; cause not investigated)"],
     ["Independent re-implementation, real logs", "30 / 30 comparisons agree; airborne time = autopilot take-off/landing messages ± 5 ms"],
     ["Independent re-implementation, synthetic flights", "22 / 22 values agree (incl. FFT peak 37.00 Hz vs. Welch 37.01 Hz)"]])}
 <p>Final quality assurance found and fixed 8 defects (e.g. a crash on a corrupted log, a content-injection risk in displayed file text, the phone layout); each now has a regression check.</p>
 
 <h2>9. Repository and public application</h2>
 <p><b>GitHub:</b> <a href="{REPO}">{REPO}</a> (public, release v1.0.0).<br>
-<b>Public application:</b> <b>not yet available.</b> The preferred address <code>drone-log-analyzer.streamlit.app</code> was verified on 16 Dec 2026 to belong to an <i>unrelated</i> application, so it is not used. Deployment on Streamlit Community Cloud under another name requires the owner's sign-in and is pending; the application has been verified locally (http://localhost:8502).</p>
+<b>Public application:</b> <a href="{APP}">{APP}</a> (Streamlit Community Cloud).<br>
+On 16 Dec 2026 the URL was opened from a fresh, signed-out browser profile: it loads without sign-in, and the app's identity file matches this project. The full real-browser test suite against the public URL has <b>not been completed</b> (see §8). All other results in this report were obtained on the local application.</p>
 
 <h2>10. Screenshots (captured from the running application)</h2>
 {fig("fig1_overview_real.png", "Figure 1. Flight Overview of real PX4 flight R3: 3.89 min airborne, 41.59 Wh, timeline with airborne band.")}
@@ -188,7 +191,7 @@ EN = {
 <li>Vibration baselines are relative to the same flight; spectra cannot show content above the logged Nyquist frequency (≈ 100 Hz for 200 Hz logging).</li>
 <li>Energy is a lower bound when data gaps exist; battery % is the autopilot's estimate; battery health is not assessed.</li>
 <li>The first page load after a server start can take 15–25 s on this computer (libraries loaded from a OneDrive-synchronised folder); a loading notice is shown.</li>
-<li>No formal accessibility audit; public deployment pending.</li>
+<li>No formal accessibility audit; the full test suite has not been completed on the public deployment.</li>
 </ul>
 
 <h2>12. Transparent explanation of AI-assisted development</h2>
@@ -282,14 +285,16 @@ RU = {
 {table(["Проверка", "Результат"], [
     ["pytest (Windows 11, Python 3.12.10, 15.12.2026)", "<b>121 пройден</b>, 0 ошибок"],
     ["CI на GitHub Actions (Ubuntu, Python 3.12, 15.12.2026)", "<b>117 пройдено</b>, 4 пропущено (тесты на реальных журналах, которых нет в репозитории)"],
-    ["Проверка в реальном браузере, Chrome (страницы, элементы управления, EN/RU, темы, 4 размера экрана, загрузки, выгрузки, изоляция сеансов)", "<b>226 / 226 проверок пройдено</b>"],
+    ["Проверка в реальном браузере, Chrome (страницы, элементы управления, EN/RU, темы, 4 размера экрана, загрузки, выгрузки, изоляция сеансов)", "<b>226 / 226 проверок пройдено</b> (локальное приложение, localhost:8502)"],
+    ["Тот же набор для публичного адреса (16.12.2026)", "<b>Не завершён</b>: остановлен досрочно; 190 проверок пройдено, 1 не пройдена (изоляция сеансов; причина не исследовалась)"],
     ["Независимая реализация, реальные журналы", "30 / 30 сравнений совпали; время в воздухе = сообщения автопилота о взлёте/посадке ± 5 мс"],
     ["Независимая реализация, синтетические полёты", "22 / 22 значения совпали (включая пик БПФ 37,00 Гц и Уэлча 37,01 Гц)"]])}
 <p>Итоговая проверка качества выявила и устранила 8 дефектов (например, сбой на повреждённом журнале, риск внедрения содержимого в отображаемый текст файла, макет для телефона); для каждого есть регрессионная проверка.</p>
 
 <h2>9. Репозиторий и публичное приложение</h2>
 <p><b>GitHub:</b> <a href="{REPO}">{REPO}</a> (публичный, выпуск v1.0.0).<br>
-<b>Публичное приложение:</b> <b>пока недоступно.</b> Предпочтительный адрес <code>drone-log-analyzer.streamlit.app</code>, как проверено 16.12.2026, принадлежит <i>другому</i> приложению и поэтому не используется. Размещение на Streamlit Community Cloud под другим именем требует входа владельца и ещё не выполнено; приложение проверено локально (http://localhost:8502).</p>
+<b>Публичное приложение:</b> <a href="{APP}">{APP}</a> (Streamlit Community Cloud).<br>
+16.12.2026 адрес открыт в новом профиле браузера без входа в аккаунт: приложение загружается без авторизации, его идентификационный файл совпадает с этим проектом. Полный набор браузерных проверок для публичного адреса <b>не завершён</b> (см. §8). Остальные результаты в отчёте получены на локальном приложении.</p>
 
 <h2>10. Снимки экрана (получены из работающего приложения)</h2>
 {fig("fig1_overview_real.png", "Рис. 1. Обзор реального полёта PX4 R3: 3,89 мин в воздухе, 41,59 Вт·ч, шкала времени с полосой полёта.")}
@@ -310,7 +315,7 @@ RU = {
 <li>База вибрации относится к тому же полёту; спектр не показывает частоты выше предела Найквиста записи (≈ 100 Гц при записи 200 Гц).</li>
 <li>При пропусках энергия является нижней оценкой; процент заряда — оценка автопилота; состояние батареи не оценивается.</li>
 <li>Первое открытие после запуска сервера на этом компьютере может занимать 15–25 с (библиотеки загружаются из папки, синхронизируемой OneDrive); показывается сообщение о загрузке.</li>
-<li>Формальный аудит доступности не проводился; публичное размещение ожидается.</li>
+<li>Формальный аудит доступности не проводился; полный набор проверок на публичном размещении не завершён.</li>
 </ul>
 
 <h2>12. Прозрачное описание разработки с помощью ИИ</h2>

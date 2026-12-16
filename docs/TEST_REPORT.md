@@ -10,7 +10,8 @@ Final QA: 2026-12-15. Windows 11 Home (10.0.26300), Python 3.12.10, Google Chrom
 | Independent verification, synthetic | `python scripts/verify_synthetic_calculations.py` | 22/22 values match ([table](synthetic_verification.md)) |
 | Synthetic detection evaluation | `python scripts/evaluate_synthetic.py` | see [synthetic_evaluation.md](synthetic_evaluation.md) |
 | Linux installability | `pip download --platform manylinux… --python-version 3.12 --only-binary=:all: -r requirements.txt` | binary wheels found for all 7 packages |
-| GitHub Actions CI (Ubuntu) | `.github/workflows/ci.yml` | **not run yet**: the repository has not been pushed |
+| GitHub Actions CI (Ubuntu) | `.github/workflows/ci.yml` | **117 passed, 4 skipped** (real-log tests; the logs are not in the repository) |
+| Public app, real-browser suite | `python scripts/e2e_browser_qa.py --base https://dronelog-analytics.streamlit.app/~/+` | **not completed**: stopped early after 190 passed, 1 failed (session isolation; cause not investigated) |
 
 ## 1. Automated tests (pytest)
 
@@ -83,7 +84,7 @@ Earlier development defects (10, fixed before this QA pass) are listed in the gi
 ## Known limitations and open items
 
 * **"Blank page" in your Chrome:** not reproduced in clean Chrome profiles, which render fully. The most likely cause was the cold-start skeleton (fixed by the loading notice). A browser extension in your profile (several extensions there modify pages or traffic) cannot be excluded without access to that profile, because Chrome 159 does not allow loading extensions into a test profile.
-* The cold first load is slow (15–25 s) when the project and `.venv` live in OneDrive; moving them to a non-synced folder would help. Cloud hosting does not have this issue to the same extent (not measured, since nothing is deployed).
-* CI on Linux and the Streamlit Cloud deployment have not run (publication requires approval).
+* The cold first load is slow (15–25 s) when the project and `.venv` live in OneDrive; moving them to a non-synced folder would help. Load time on the public cloud app was not measured.
+* **Online check (16 Dec 2026):** the public app at https://dronelog-analytics.streamlit.app/ was opened from a fresh, signed-out browser profile; it loads without sign-in, and its identity file matches this project. The full real-browser suite against the public URL was **not completed**: it was stopped early, after 190 checks passed and 1 failed (the session-isolation check did not see an uploaded file appear in its own session; cause not investigated). All other results in this report come from the local application.
 * Accessibility was not formally audited (keyboard navigation of sliders works; chart colours pass the colour-vision-deficiency palette check).
 * Analytical limitations: [ANALYTICAL_METHODOLOGY.md#limitations](ANALYTICAL_METHODOLOGY.md#limitations).
